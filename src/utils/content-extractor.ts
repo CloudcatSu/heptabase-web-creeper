@@ -1,5 +1,6 @@
 import { ExtractedContent } from '../types/types';
 import { createMarkdownContent } from 'defuddle/full';
+import { expandComplexTables } from './table-normalizer';
 import { sanitizeFileName } from './string-utils';
 import { buildVariables, addSchemaOrgDataToVariables } from './shared';
 import browser from './browser-polyfill';
@@ -146,10 +147,12 @@ export async function initializePageContent(
 	try {
 		currentUrl = currentUrl.replace(/#:~:text=[^&]+(&|$)/, '');
 
+		content = expandComplexTables(content);
+
 		let selectedMarkdown = '';
 		if (selectedHtml) {
-			content = selectedHtml;
-			selectedMarkdown = createMarkdownContent(selectedHtml, currentUrl);
+			content = expandComplexTables(selectedHtml);
+			selectedMarkdown = createMarkdownContent(content, currentUrl);
 		}
 
 		// Process highlights after getting the base content

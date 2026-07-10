@@ -150,9 +150,18 @@ export interface SaveOptions {
 	tagName?: string;
 }
 
+// Heptabase's markdown parser has no footnote support, so [^1] refs and
+// "[^1]: text" definitions would show as literal text. Degrade both to
+// plain [1] markers instead.
+function degradeFootnotes(markdown: string): string {
+	return markdown
+		.replace(/^\[\^([^\]]+)\]:[ \t]*/gm, '[$1] ')
+		.replace(/\[\^([^\]]+)\]/g, '[$1]');
+}
+
 export async function saveToHeptabase(options: SaveOptions): Promise<{ id: string; title: string }> {
 	// The first "# heading" line becomes the card title.
-	const content = `# ${options.title}\n\n${options.markdown}`;
+	const content = `# ${options.title}\n\n${degradeFootnotes(options.markdown)}`;
 	const note = await createNote(content);
 	if (options.whiteboardId) {
 		await addCardToWhiteboard(options.whiteboardId, note.id);
