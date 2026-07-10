@@ -24,6 +24,7 @@ import { saveFile } from '../utils/file-utils';
 import { translatePage, getMessage, setupLanguageAndDirection } from '../utils/i18n';
 import { formatPropertyValue } from '../utils/shared';
 import { saveToHeptabase, listWhiteboards, listTags, checkConnection } from '../heptabase/api';
+import { MultiSelect } from '../heptabase/multi-select';
 
 interface ReaderModeResponse {
 	success: boolean;
@@ -1312,7 +1313,8 @@ function determineMainAction() {
 	}
 }
 
-const HEPTABASE_NONE = '';
+let selectedWhiteboardIds: string[] = [];
+let selectedTagNames: string[] = [];
 
 let plainTextOutput = false;
 
@@ -1352,11 +1354,11 @@ async function initializePlainTextToggle(): Promise<void> {
 }
 
 async function initializeHeptabasePickers(): Promise<void> {
-	const whiteboardSelect = document.getElementById('whiteboard-select') as HTMLSelectElement | null;
-	const tagSelect = document.getElementById('tag-select') as HTMLSelectElement | null;
+	const whiteboardMount = document.getElementById('whiteboard-multiselect') as HTMLElement | null;
+	const tagMount = document.getElementById('tag-multiselect') as HTMLElement | null;
 	const offlineMessage = document.getElementById('heptabase-offline') as HTMLElement | null;
 	const container = document.getElementById('heptabase-container') as HTMLElement | null;
-	if (!whiteboardSelect || !tagSelect || !container) return;
+	if (!whiteboardMount || !tagMount || !container) return;
 
 	const connected = await checkConnection();
 	if (!connected) {
@@ -1367,42 +1369,42 @@ async function initializeHeptabasePickers(): Promise<void> {
 	container.style.display = '';
 	if (offlineMessage) offlineMessage.style.display = 'none';
 
-	const [whiteboards, tags, lastWhiteboard, lastTag] = await Promise.all([
+	const [whiteboards, tags, lastWhiteboards, lastTags] = await Promise.all([
 		listWhiteboards(),
 		listTags(),
-		getLocalStorage('lastSelectedWhiteboard'),
-		getLocalStorage('lastSelectedTag')
+		getLocalStorage('lastSelectedWhiteboards'),
+		getLocalStorage('lastSelectedTags')
 	]);
 
-	whiteboardSelect.textContent = '';
-	const noWhiteboard = document.createElement('option');
-	noWhiteboard.value = HEPTABASE_NONE;
-	noWhiteboard.textContent = getMessage('heptabaseNoWhiteboard');
-	whiteboardSelect.appendChild(noWhiteboard);
-	whiteboards.forEach(whiteboard => {
-		const option = document.createElement('option');
-		option.value = whiteboard.id;
-		option.textContent = whiteboard.name;
-		whiteboardSelect.appendChild(option);
-	});
-	if (lastWhiteboard && whiteboards.some(w => w.id === lastWhiteboard)) {
-		whiteboardSelect.value = lastWhiteboard;
-	}
+	const whiteboardIds = new Set(whiteboards.map(w => w.id));
+	selectedWhiteboardIds = (Array.isArray(lastWhiteboards) ? lastWhiteboards : []).filter((id: string) => whiteboardIds.has(id));
+	selectedTagNames = Array.isArray(lastTags) ? lastTags : [];
 
-	tagSelect.textContent = '';
-	const noTag = document.createElement('option');
-	noTag.value = HEPTABASE_NONE;
-	noTag.textContent = getMessage('heptabaseNoTag');
-	tagSelect.appendChild(noTag);
-	tags.forEach(tag => {
-		const option = document.createElement('option');
-		option.value = tag.name;
-		option.textContent = tag.name;
-		tagSelect.appendChild(option);
+	new MultiSelect({
+		container: whiteboardMount,
+		placeholder: getMessage('heptabaseNoWhiteboard'),
+		searchPlaceholder: getMessage('heptabaseSearch'),
+		options: whiteboards.map(w => ({ id: w.id, name: w.name })),
+		selected: selectedWhiteboardIds,
+		onChange: (ids) => {
+			selectedWhiteboardIds = ids;
+			void setLocalStorage('lastSelectedWhiteboards', ids);
+		}
 	});
-	if (lastTag && tags.some(t => t.name === lastTag)) {
-		tagSelect.value = lastTag;
-	}
+
+	new MultiSelect({
+		container: tagMount,
+		placeholder: getMessage('heptabaseNoTag'),
+		searchPlaceholder: getMessage('heptabaseSearch'),
+		options: tags.map(t => ({ id: t.name, name: t.name })),
+		selected: selectedTagNames,
+		allowCreate: true,
+		createLabel: getMessage('heptabaseCreateTag'),
+		onChange: (names) => {
+			selectedTagNames = names;
+			void setLocalStorage('lastSelectedTags', names);
+		}
+	});
 }
 
 function showSaveSuccess(message: string): void {
@@ -1411,6 +1413,13 @@ function showSaveSuccess(message: string): void {
 	const toast = document.createElement('div');
 	toast.id = 'save-success-toast';
 	toast.textContent = message;
+	// Anchor at the properties block so the toast doesn't cover the action buttons
+	const anchor = document.querySelector('.metadata-properties-header') as HTMLElement | null;
+	if (anchor) {
+		toast.style.top = `${Math.max(8, anchor.getBoundingClientRect().top)}px`;
+	} else {
+		toast.style.top = '96px';
+	}
 	document.body.appendChild(toast);
 	requestAnimationFrame(() => toast.classList.add('visible'));
 	setTimeout(() => {
@@ -1424,8 +1433,6 @@ async function handleClipObsidian(): Promise<void> {
 
 	const noteContentField = document.getElementById('note-content-field') as HTMLTextAreaElement;
 	const noteNameField = document.getElementById('note-name-field') as HTMLInputElement;
-	const whiteboardSelect = document.getElementById('whiteboard-select') as HTMLSelectElement | null;
-	const tagSelect = document.getElementById('tag-select') as HTMLSelectElement | null;
 	const interpretBtn = document.getElementById('interpret-btn') as HTMLButtonElement;
 
 	if (!noteContentField) {
@@ -1445,20 +1452,15 @@ async function handleClipObsidian(): Promise<void> {
 		}
 
 		const noteName = noteNameField?.value || '';
-		const whiteboardId = whiteboardSelect?.value || undefined;
-		const tagName = tagSelect?.value || undefined;
 
 		await saveToHeptabase({
 			title: noteName,
 			markdown: applyOutputMode(noteContentField.value),
-			whiteboardId,
-			tagName
+			whiteboardIds: selectedWhiteboardIds,
+			tagNames: selectedTagNames
 		});
 		const tabInfo = await getCurrentTabInfo();
-		await incrementStat('addToObsidian', whiteboardId || '', tagName || '', tabInfo.url, tabInfo.title);
-
-		await setLocalStorage('lastSelectedWhiteboard', whiteboardId || '');
-		await setLocalStorage('lastSelectedTag', tagName || '');
+		await incrementStat('addToObsidian', selectedWhiteboardIds.join(','), selectedTagNames.join(','), tabInfo.url, tabInfo.title);
 
 		showSaveSuccess(getMessage('heptabaseSaved'));
 

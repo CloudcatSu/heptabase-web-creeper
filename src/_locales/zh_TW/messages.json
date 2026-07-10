@@ -1070,10 +1070,10 @@
 		"message": "版本"
 	},
 	"heptabaseNoWhiteboard": {
-		"message": "不放白板"
+		"message": "白板…"
 	},
 	"heptabaseNoTag": {
-		"message": "不加標籤"
+		"message": "標籤…"
 	},
 	"heptabaseWhiteboard": {
 		"message": "白板"
@@ -1095,5 +1095,11 @@
 	},
 	"heptabaseSaved": {
 		"message": "已儲存到 Heptabase ✓"
+	},
+	"heptabaseSearch": {
+		"message": "搜尋…"
+	},
+	"heptabaseCreateTag": {
+		"message": "建立標籤"
 	}
 }

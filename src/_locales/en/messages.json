@@ -1070,10 +1070,10 @@
 		"message": "Version"
 	},
 	"heptabaseNoWhiteboard": {
-		"message": "No whiteboard"
+		"message": "Whiteboards…"
 	},
 	"heptabaseNoTag": {
-		"message": "No tag"
+		"message": "Tags…"
 	},
 	"heptabaseWhiteboard": {
 		"message": "Whiteboard"
@@ -1095,5 +1095,11 @@
 	},
 	"heptabaseSaved": {
 		"message": "Saved to Heptabase ✓"
+	},
+	"heptabaseSearch": {
+		"message": "Search…"
+	},
+	"heptabaseCreateTag": {
+		"message": "Create tag"
 	}
 }

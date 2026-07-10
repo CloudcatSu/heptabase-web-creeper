@@ -143,11 +143,22 @@ export async function addTagToCard(cardId: string, tagName: string): Promise<voi
 	await request('POST', `/cards/${encodeURIComponent(cardId)}/tags`, { tagName });
 }
 
+// Creating a tag that already exists fails with 409 — that's fine, we just
+// need it to exist before attaching it to the card.
+export async function ensureTagExists(tagName: string): Promise<void> {
+	try {
+		await request('POST', '/tags', { name: tagName });
+	} catch (error) {
+		if (error instanceof HeptabaseConnectionError && error.reason === 'request_failed') return;
+		throw error;
+	}
+}
+
 export interface SaveOptions {
 	title: string;
 	markdown: string;
-	whiteboardId?: string;
-	tagName?: string;
+	whiteboardIds?: string[];
+	tagNames?: string[];
 }
 
 // Heptabase's markdown parser has no footnote support, so [^1] refs and
@@ -163,11 +174,12 @@ export async function saveToHeptabase(options: SaveOptions): Promise<{ id: strin
 	// The first "# heading" line becomes the card title.
 	const content = `# ${options.title}\n\n${degradeFootnotes(options.markdown)}`;
 	const note = await createNote(content);
-	if (options.whiteboardId) {
-		await addCardToWhiteboard(options.whiteboardId, note.id);
+	for (const whiteboardId of options.whiteboardIds || []) {
+		await addCardToWhiteboard(whiteboardId, note.id);
 	}
-	if (options.tagName) {
-		await addTagToCard(note.id, options.tagName);
+	for (const tagName of options.tagNames || []) {
+		await ensureTagExists(tagName);
+		await addTagToCard(note.id, tagName);
 	}
 	return note;
 }
