@@ -1128,5 +1128,14 @@
 	},
 	"contextMenuSavePage": {
 		"message": "存到 Heptabase"
+	},
+	"embeddedMode": {
+		"message": "嵌入模式"
+	},
+	"failedToSaveModel": {
+		"message": "儲存模型失敗"
+	},
+	"noteNameRequired": {
+		"message": "卡片標題為必填"
 	}
 }

@@ -50,6 +50,10 @@ The extension talks to the **Heptabase desktop app's local HTTP server** (the sa
 
 Safari support is planned; the upstream project already ships a Safari manifest and Xcode project.
 
+## Documentation
+
+Full guides (English and Traditional Chinese) are in [`docs/`](docs/README.md) — introduction, clipping, templates, variables & filters, interpreter, and troubleshooting.
+
 ## Develop
 
 Build all targets (Chromium / Firefox / Safari):

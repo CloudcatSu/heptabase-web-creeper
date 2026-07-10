@@ -50,6 +50,10 @@ Heptabase Web Creeper 是一個瀏覽器擴充功能，可以完整擷取網頁�
 
 Safari 版在規劃中；上游專案已經附有 Safari 的 manifest 和 Xcode 專案，基礎是現成的。
 
+## 說明文件
+
+完整說明(繁體中文與英文)在 [`docs/`](docs/README.md)——介紹、擷取網頁、範本、變數與過濾器、解譯器、疑難排解。
+
 ## 開發
 
 建置所有目標（Chromium / Firefox / Safari）：

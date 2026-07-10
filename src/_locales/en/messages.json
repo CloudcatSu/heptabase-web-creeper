@@ -1128,5 +1128,14 @@
 	},
 	"contextMenuSavePage": {
 		"message": "Save to Heptabase"
+	},
+	"embeddedMode": {
+		"message": "Embedded mode"
+	},
+	"failedToSaveModel": {
+		"message": "Failed to save model"
+	},
+	"noteNameRequired": {
+		"message": "A card title is required"
 	}
 }
