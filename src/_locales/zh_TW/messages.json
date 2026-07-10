@@ -1086,5 +1086,11 @@
 	},
 	"heptabaseSaveFailed": {
 		"message": "儲存到 Heptabase 失敗，請確認桌面版正在執行。"
+	},
+	"plainTextOutput": {
+		"message": "純文字輸出"
+	},
+	"plainTextImage": {
+		"message": "圖片"
 	}
 }

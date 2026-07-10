@@ -373,3 +373,15 @@
 		}
 	}
 }
+
+#plain-text-toggle-row {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	padding: 6px 2px;
+	font-size: var(--font-ui-small);
+	color: var(--text-muted);
+	user-select: none;
+	-webkit-user-select: none;
+}

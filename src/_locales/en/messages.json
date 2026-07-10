@@ -1086,5 +1086,11 @@
 	},
 	"heptabaseSaveFailed": {
 		"message": "Failed to save to Heptabase. Make sure the desktop app is running."
+	},
+	"plainTextOutput": {
+		"message": "Plain text output"
+	},
+	"plainTextImage": {
+		"message": "Image"
 	}
 }

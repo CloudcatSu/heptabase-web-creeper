@@ -13,7 +13,7 @@ import browser from '../utils/browser-polyfill';
 import { addBrowserClassToHtml, detectBrowser } from '../utils/browser-detection';
 import { createElementWithClass } from '../utils/dom-utils';
 import { initializeInterpreter, handleInterpreterUI, collectPromptVariables } from '../utils/interpreter';
-import { adjustNoteNameHeight } from '../utils/ui-utils';
+import { adjustNoteNameHeight, initializeToggles, updateToggleState } from '../utils/ui-utils';
 import { debugLog } from '../utils/debug';
 import { showVariables, initializeVariablesPanel, updateVariablesPanel } from '../managers/inspect-variables';
 import { isBlankPage, isValidUrl, isRestrictedUrl } from '../utils/active-tab-manager';
@@ -380,6 +380,7 @@ document.addEventListener('DOMContentLoaded', async function() {
 				// DOM-dependent initializations
 				updateVaultDropdown(loadedSettings.vaults);
 				void initializeHeptabasePickers();
+				void initializePlainTextToggle();
 				populateTemplateDropdown();
 				setupEventListeners(currentTabId);
 				await initializeUI();
@@ -1254,7 +1255,7 @@ async function handleSaveToDownloads() {
 
 		const noteContentField = document.getElementById('note-content-field') as HTMLTextAreaElement;
 		const frontmatter = await generateFrontmatter(properties);
-		const fileContent = frontmatter + noteContentField.value;
+		const fileContent = frontmatter + applyOutputMode(noteContentField.value);
 
 		await saveFile({
 			content: fileContent,
@@ -1312,6 +1313,43 @@ function determineMainAction() {
 }
 
 const HEPTABASE_NONE = '';
+
+let plainTextOutput = false;
+
+// Plain text mode: images become "[alt](url)" links so the output stays pure text.
+function convertToPlainText(markdown: string): string {
+	const imageFallback = getMessage('plainTextImage');
+	let result = markdown.replace(/!\[([^\]]*)\]\(([^)\s]+)(?:\s+"[^"]*")?\)/g, (_match, alt, url) => {
+		return `[${alt || imageFallback}](${url})`;
+	});
+	result = result.replace(/<img[^>]*>/gi, (tag) => {
+		const src = tag.match(/src\s*=\s*["']([^"']+)["']/i)?.[1];
+		if (!src) return '';
+		const alt = tag.match(/alt\s*=\s*["']([^"']*)["']/i)?.[1];
+		return `[${alt || imageFallback}](${src})`;
+	});
+	return result;
+}
+
+function applyOutputMode(content: string): string {
+	return plainTextOutput ? convertToPlainText(content) : content;
+}
+
+async function initializePlainTextToggle(): Promise<void> {
+	const checkbox = document.getElementById('plain-text-toggle') as HTMLInputElement | null;
+	const row = document.getElementById('plain-text-toggle-row');
+	if (!checkbox || !row) return;
+
+	plainTextOutput = (await getLocalStorage('plainTextOutput')) === true;
+	checkbox.checked = plainTextOutput;
+	initializeToggles(row as HTMLElement);
+	updateToggleState(checkbox.closest('.checkbox-container') as HTMLElement, checkbox);
+
+	checkbox.addEventListener('change', async () => {
+		plainTextOutput = checkbox.checked;
+		await setLocalStorage('plainTextOutput', plainTextOutput);
+	});
+}
 
 async function initializeHeptabasePickers(): Promise<void> {
 	const whiteboardSelect = document.getElementById('whiteboard-select') as HTMLSelectElement | null;
@@ -1398,7 +1436,7 @@ async function handleClipObsidian(): Promise<void> {
 
 		await saveToHeptabase({
 			title: noteName,
-			markdown: noteContentField.value,
+			markdown: applyOutputMode(noteContentField.value),
 			whiteboardId,
 			tagName
 		});
@@ -1459,7 +1497,7 @@ async function copyContent() {
 
 	const noteContentField = document.getElementById('note-content-field') as HTMLTextAreaElement;
 	const frontmatter = await generateFrontmatter(properties);
-	const fileContent = frontmatter + noteContentField.value;
+	const fileContent = frontmatter + applyOutputMode(noteContentField.value);
 	await copyToClipboard(fileContent);
 }
 
