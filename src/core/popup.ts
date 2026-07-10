@@ -1405,6 +1405,20 @@ async function initializeHeptabasePickers(): Promise<void> {
 	}
 }
 
+function showSaveSuccess(message: string): void {
+	const existing = document.getElementById('save-success-toast');
+	if (existing) existing.remove();
+	const toast = document.createElement('div');
+	toast.id = 'save-success-toast';
+	toast.textContent = message;
+	document.body.appendChild(toast);
+	requestAnimationFrame(() => toast.classList.add('visible'));
+	setTimeout(() => {
+		toast.classList.remove('visible');
+		setTimeout(() => toast.remove(), 300);
+	}, 2000);
+}
+
 async function handleClipObsidian(): Promise<void> {
 	if (!currentTemplate) return;
 
@@ -1446,8 +1460,10 @@ async function handleClipObsidian(): Promise<void> {
 		await setLocalStorage('lastSelectedWhiteboard', whiteboardId || '');
 		await setLocalStorage('lastSelectedTag', tagName || '');
 
+		showSaveSuccess(getMessage('heptabaseSaved'));
+
 		if (!isSidePanel) {
-			setTimeout(() => window.close(), 500);
+			setTimeout(() => window.close(), 1400);
 		}
 	} catch (error) {
 		console.error('Error in handleClipObsidian:', error);

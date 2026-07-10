@@ -1092,5 +1092,8 @@
 	},
 	"plainTextImage": {
 		"message": "Image"
+	},
+	"heptabaseSaved": {
+		"message": "Saved to Heptabase ✓"
 	}
 }

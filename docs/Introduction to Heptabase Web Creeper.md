@@ -3,7 +3,7 @@ aliases:
   - Heptabase Web Creeper
 permalink: web-creeper
 ---
-Heptabase Web Creeper is a free browser extension that lets you highlight pages and save web content into [Heptabase](https://heptabase.com) as note cards — placed on the whiteboard you choose, with the tag you choose, and with LaTeX math preserved as native math blocks.
+Heptabase Web Creeper is a free browser extension that saves web pages into [Heptabase](https://heptabase.com) as note cards — placed on the whiteboard you choose, with the tag you choose, and with LaTeX math preserved as native math blocks.
 
 > [!warning]- Requires the Heptabase desktop app
 > Web Creeper talks to the Heptabase desktop app's local API. The desktop app must be running with CLI access enabled in its settings.
@@ -16,8 +16,6 @@ The extension is currently installed from source. See the [README](https://githu
 
 - [[Clip web pages]]
 	- Get started and learn how to save content from pages.
-- [[Highlight web pages|Highlighter]]
-	- Highlight important passages and select elements you want to save.
 - [[Interpret web pages|Interpreter]]
 	- Use natural language prompts to capture and modify data on a page.
 - [[Troubleshoot Web Clipper|Troubleshooting]]

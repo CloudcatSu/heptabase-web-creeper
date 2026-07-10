@@ -14,7 +14,6 @@ Web Clipper uses [Defuddle](https://github.com/kepano/defuddle) to capture only 
 To bypass Defuddle in Web Clipper use the following methods:
 
 - Select text, or use `Cmd/Ctrl+A` to select all text.
-- [[Highlight web pages|Highlight content]] to choose exactly what you want to capture.
 - Use a [[Heptabase Web Creeper/Templates|custom template]] for the site.
 
 ### No content appears in Obsidian

@@ -1,8 +1,23 @@
 # Heptabase Web Creeper
 
-Heptabase Web Creeper helps you highlight and capture the web in your favorite browser, and save it straight into [Heptabase](https://heptabase.com) — pick a whiteboard, add a tag, and keep math formulas as real math blocks instead of images.
+[繁體中文說明](README.zh-TW.md)
+
+Heptabase Web Creeper is a browser extension that captures the full content of a web page and saves it straight into [Heptabase](https://heptabase.com) — pick a whiteboard, add a tag, and keep math formulas as real math blocks instead of images.
 
 > This project is a fork of [Obsidian Web Clipper](https://github.com/obsidianmd/obsidian-clipper) by Obsidian, used under the MIT License. The save target has been changed from Obsidian to the Heptabase desktop app's local API. Obsidian trademarks, icons, and marketing assets are not used in this project.
+>
+> 🤖 This is a **Vibe-Coding** project built in collaboration with [Claude Code](https://claude.com/claude-code).
+
+## Features
+
+- **Save to Heptabase** — one click creates a note card in your Heptabase card library
+- **Whiteboard picker** — choose which whiteboard the new card lands on (or none); your last choice is remembered
+- **Tag picker** — attach a tag to the card as you save
+- **Math survives** — LaTeX math (`$...$` and `$$...$$`) becomes native Heptabase math blocks, including Wikipedia formulas — even inside tables
+- **Complex tables work** — tables with merged cells (colspan/rowspan) are flattened into regular markdown tables instead of breaking into raw HTML
+- **Plain text output** — a toggle above the save button converts images into `[alt](url)` links so the output is pure text
+- **Save confirmation** — a small toast pops up when the card is saved successfully
+- **Full-page capture only** — this fork removes the upstream highlighter feature on purpose, to keep the extension simple: you clip, you get the whole page
 
 ## How it works
 
@@ -10,12 +25,6 @@ The extension talks to the **Heptabase desktop app's local HTTP server** (the sa
 
 - The Heptabase desktop app must be running, with CLI access enabled in its settings.
 - A small native messaging host reads the local server's port and token from `~/.heptabase/local-server-token`, so the extension connects automatically — no manual token setup, and it recovers by itself when the app restarts.
-
-When you clip a page you can:
-
-- Choose which **whiteboard** the new card is placed on (or none)
-- Attach a **tag** to the card
-- Keep LaTeX math (`$...$` and `$$...$$`) as native Heptabase math blocks — including Wikipedia formulas
 
 ## Install (development)
 
@@ -69,5 +78,7 @@ npm test
 Heptabase Web Creeper is open source under the [MIT License](LICENSE).
 
 Based on [Obsidian Web Clipper](https://github.com/obsidianmd/obsidian-clipper), Copyright (c) 2024 Obsidian, MIT License. Per the upstream project's terms, all Obsidian trademarks, icons, marketing copy, and other marketing assets are excluded from the MIT license and are not included here.
+
+Built as a Vibe-Coding collaboration between [Cloud Su (Firewater Smithy)](https://www.firewatersmithy.com) and Claude Code.
 
 This project is not affiliated with or endorsed by Obsidian or Heptabase.

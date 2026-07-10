@@ -19,7 +19,6 @@ By default Web Clipper attempts to intelligently extract only the main article c
 
 - If a custom template is present it uses your template.
 - If a selection is present, it uses the selection. You can use `Ctrl/Cmd+A` to select the entire page.
-- If any [[Highlight web pages|highlights]] are present, it uses the highlights.
 
 ## Download images
 
@@ -35,13 +34,12 @@ Web Clipper includes keyboard shortcuts you can use to speed up your workflow. T
 | ----------------------- | ------------- | -------------- |
 | Open clipper            | `Cmd+Shift+O` | `Ctrl+Shift+O` |
 | Quick clip              | `Opt+Shift+O` | `Alt+Shift+O`  |
-| Toggle highlighter mode | `Opt+Shift+H` | `Alt+Shift+H`  |
 
 ## Interface functionality
 
 The Web Clipper interface is divided into four sections:
 
-1. **Header** where you can switch templates, turn on [[Highlight web pages|highlighting]], and access settings.
+1. **Header** where you can switch templates and access settings.
 2. **Properties** shows the [[Properties|metadata]] extracted from the page that will be saved as [[Properties]] in Obsidian.
 3. **Note content** that will be saved to Obsidian.
 4. **Footer** allows you select the vault and folder, and add to Obsidian.
@@ -50,7 +48,6 @@ Header functionality includes:
 
 - **Template** dropdown to switch between your saved [[Heptabase Web Creeper/Templates|templates]] added in Web Clipper settings.
 - **More (...)** button to display page variables you can use in templates.
-- **Highlighter** button to turn on [[Highlight web pages|highlighting]].
 - **Cog** button to open Web Clipper settings.
 
 Footer functionality includes:

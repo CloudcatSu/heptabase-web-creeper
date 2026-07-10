@@ -18,7 +18,6 @@
 					<ul>
 						<li data-section="general"><div class="nav-item-icon"><i data-lucide="paperclip"></i></div><span data-i18n="general">General</span></li>
 						<li data-section="reader"><div class="nav-item-icon"><i data-lucide="book-open"></i></div><span data-i18n="reader">Reader</span></li>
-						<li data-section="highlighter"><div class="nav-item-icon"><i data-lucide="highlighter"></i></div><span data-i18n="highlighter">Highlighter</span></li>
 						<li data-section="interpreter"><div class="nav-item-icon"><i data-lucide="quote"></i></div><span data-i18n="interpreter">Interpreter</span></li>
 						<li data-section="properties"><div class="nav-item-icon"><i data-lucide="archive"></i></div><span data-i18n="properties">Properties</span></li>
 						<li class="sidebar-heading" data-i18n="templatesHeading">Templates</li>
@@ -248,61 +247,6 @@
 						</form>
 					</div>
 
-					<div id="highlighter-section" class="settings-section">
-						<div class="settings-section-header">
-							<h2 data-i18n="highlighterSettings">Highlighter</h2>
-							<div class="settings-section-actions">
-								<a href="highlights.html" id="view-highlights" class="btn" target="_blank" data-i18n="openHighlights">Open highlights</a>
-							</div>
-						</div>
-						<form id="highlighter-settings-form">
-							<div class="setting-group">
-								<div class="setting-items">
-									<div class="setting-item mod-horizontal mod-toggle">
-										<div class="setting-item-info">
-											<label for="highlighter-visibility" data-i18n="alwaysShowHighlights">Always show highlights</label>
-											<div class="setting-item-description" data-i18n="alwaysShowHighlightsDescription">
-												Display your saved highlights when you load a page. Turn off to only display highlights when highlighter mode is activated.
-											</div>
-										</div>
-										<div class="setting-item-control">
-											<div class="checkbox-container is-enabled">
-												<input type="checkbox" id="highlighter-visibility" checked/>
-											</div>
-										</div>
-									</div>
-									
-									<div class="setting-item mod-horizontal">
-										<div class="setting-item-info">
-											<label for="highlighter-behavior" data-i18n="clipBehavior">Clip behavior</label>
-											<div class="setting-item-description" data-i18n="clipBehaviorDescription">
-												Choose how highlighted content is saved to Obsidian. Defines the <strong>{{content}}</strong> variable.
-											</div>
-										</div>
-										<div class="setting-item-control">
-											<select id="highlighter-behavior">
-												<option value="highlight-inline" data-i18n="highlightInline">Highlight inline</option>
-												<option value="replace-content" data-i18n="replaceContent">Replace the page content</option>
-												<option value="no-highlights" data-i18n="noHighlights">Do nothing</option>
-											</select>
-										</div>
-									</div>
-
-									<div class="setting-item mod-horizontal">
-										<div class="setting-item-info">
-											<label for="export-highlights" data-i18n="exportHighlights">Export highlights</label>
-											<div class="setting-item-description" data-i18n="exportHighlightsDescription">
-												Export your highlights to a file.
-											</div>
-										</div>
-										<div class="setting-item-control">
-											<button type="button" id="export-highlights" data-i18n="export">Export</button>
-										</div>
-									</div>
-								</div>
-							</div>
-						</form>
-					</div>
 
 					<div id="reader-section" class="settings-section">
 						<div class="settings-section-header">

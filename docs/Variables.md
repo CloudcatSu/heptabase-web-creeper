@@ -15,19 +15,19 @@ Use the `...` icon in the [[Introduction to Heptabase Web Creeper|Web Clipper]] 
 
 Preset variables are automatically generated based on the page content. These typically work for most websites.
 
-The main content variable is `{{content}}`, which contains the article content, or the [[Highlight web pages|highlights]], or the selection if there is any selected text on the page. Note that `{{content}}` attempts to extract the main content of the page, which may not always be what you want. In that case, you can use other preset variables or selector variables to extract the content you need.
+The main content variable is `{{content}}`, which contains the article content, or the highlights (removed in this fork), or the selection if there is any selected text on the page. Note that `{{content}}` attempts to extract the main content of the page, which may not always be what you want. In that case, you can use other preset variables or selector variables to extract the content you need.
 
 | Variable            | Description                                                                            |
 | ------------------- | -------------------------------------------------------------------------------------- |
 | `{{author}}`        | Author of the page                                                                     |
-| `{{content}}`       | Article content, [[Highlight web pages\|highlights]], or selection, in Markdown format |
-| `{{contentHtml}}`   | Article content, [[Highlight web pages\|highlights]], or selection, in HTML format     |
+| `{{content}}`       | Article content, highlights, or selection, in Markdown format |
+| `{{contentHtml}}`   | Article content, highlights, or selection, in HTML format     |
 | `{{date}}`          | Current date, can be formatted using the `date` filter                                 |
 | `{{description}}`   | Description or excerpt                                                                 |
 | `{{domain}}`        | Domain                                                                                 |
 | `{{favicon}}`       | Favicon URL                                                                            |
 | `{{fullHtml}}`      | Unprocessed HTML for the full page content                                             |
-| `{{highlights}}`    | [[Highlight web pages\|Highlights]] with text and timestamps                           |
+| `{{highlights}}`    | Highlights (removed in this fork) with text and timestamps                           |
 | `{{image}}`         | Social share image URL                                                                 |
 | `{{published}}`     | Published date, can be formatted using the `date` filter                               |
 | `{{selection}}`     | Selection in Markdown format                                                           |
