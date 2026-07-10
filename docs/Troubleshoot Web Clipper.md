@@ -1,7 +1,7 @@
 ---
 permalink: web-clipper/troubleshoot
 ---
-If you encounter issues with [[Introduction to Obsidian Web Clipper|Web Clipper]] you can get help via the [official Discord channel](https://discord.com/channels/686053708261228577/1285652864089198672). You can also report bugs on the [GitHub repo](https://github.com/obsidianmd/obsidian-clipper).
+If you encounter issues with [[Introduction to Heptabase Web Creeper|Web Clipper]] you can get help via the [official Discord channel](https://discord.com/channels/686053708261228577/1285652864089198672). You can also report bugs on the [GitHub repo](https://github.com/obsidianmd/obsidian-clipper).
 
 ## General
 
@@ -15,7 +15,7 @@ To bypass Defuddle in Web Clipper use the following methods:
 
 - Select text, or use `Cmd/Ctrl+A` to select all text.
 - [[Highlight web pages|Highlight content]] to choose exactly what you want to capture.
-- Use a [[Obsidian Web Clipper/Templates|custom template]] for the site.
+- Use a [[Heptabase Web Creeper/Templates|custom template]] for the site.
 
 ### No content appears in Obsidian
 
@@ -54,7 +54,7 @@ To enable the Web Clipper extension for Safari:
 
 1. Go to Safari, tap the leftmost button in the browser URL bar, it looks like a rectangle with lines beneath it.
 2. Tap **Manage Extensions**.
-3. Enable **Obsidian Web Clipper** in the Extensions list.
+3. Enable **Heptabase Web Creeper** in the Extensions list.
 4. Exit the menu.
 5. To use the extension **tap the puzzle piece icon** in the URL bar.
 
@@ -67,3 +67,7 @@ To allow Obsidian to always receive Web Clipper content:
 
 1. Go to iOS **[[Settings]]** →  **Apps** →  **Obsidian**.
 2. Set **Paste from other apps** to **Allow**.
+
+---
+
+> This document is adapted from the [Obsidian Web Clipper](https://github.com/obsidianmd/obsidian-clipper) documentation, Copyright (c) Obsidian, used under the MIT License. It has been modified for Heptabase Web Creeper.

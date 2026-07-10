@@ -1,9 +1,9 @@
 {
-	"name": "obsidian-clipper",
-	"version": "1.7.0",
-	"description": "Official web clipper for Obsidian.",
+	"name": "heptabase-web-creeper",
+	"version": "0.1.0",
+	"description": "Web clipper for Heptabase. A fork of Obsidian Web Clipper (MIT).",
 	"bin": {
-		"obsidian-clipper": "./dist/cli.cjs"
+		"heptabase-web-creeper": "./dist/cli.cjs"
 	},
 	"files": [
 		"dist"
@@ -64,5 +64,10 @@
 		"linkedom": "^0.18.0",
 		"lucide": "^0.359.0",
 		"lz-string": "^1.5.0"
-	}
+	},
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/CloudcatSu/heptabase-web-creeper.git"
+	},
+	"license": "MIT"
 }

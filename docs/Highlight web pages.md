@@ -4,7 +4,7 @@ aliases:
   - highlights
   - Highlighter
 ---
-[[Introduction to Obsidian Web Clipper|Web Clipper]] lets you highlight text on web pages, and select the elements you want to save to Obsidian. Your highlights are saved, so you can revisit them when you return to a page.
+[[Introduction to Heptabase Web Creeper|Web Clipper]] lets you highlight text on web pages, and select the elements you want to save to Obsidian. Your highlights are saved, so you can revisit them when you return to a page.
 
 Highlights can be [[Clip web pages|captured]] and saved to Obsidian when you open the extension.
 
@@ -33,3 +33,7 @@ You can add highlights directly to your template using the `{{highlights}}` vari
 ```
 {{highlights|map: item => item.text|join:"\n\n"}}
 ```
+
+---
+
+> This document is adapted from the [Obsidian Web Clipper](https://github.com/obsidianmd/obsidian-clipper) documentation, Copyright (c) Obsidian, used under the MIT License. It has been modified for Heptabase Web Creeper.

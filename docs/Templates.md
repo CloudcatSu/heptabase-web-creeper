@@ -2,7 +2,7 @@
 permalink: web-clipper/templates
 description: Learn to create templates that capture and organize web page metadata automatically with Web Clipper.
 ---
-[[Introduction to Obsidian Web Clipper|Web Clipper]] allows you to create templates that automatically capture and organize metadata from web pages. Example templates are available in the [clipper-templates repo](https://github.com/kepano/clipper-templates). 
+[[Introduction to Heptabase Web Creeper|Web Clipper]] allows you to create templates that automatically capture and organize metadata from web pages. Example templates are available in the [clipper-templates repo](https://github.com/kepano/clipper-templates). 
 
 ## Create or edit a template
 
@@ -63,3 +63,7 @@ Schema.org values can also be used to [[Variables#Schema.org variables|pre-popul
 ### Interpreter context
 
 When [[Interpret web pages|Interpreter]] is enabled, you can use [[Variables#Prompt variables|prompt variables]] to extract page content with natural language. For each template you can define the [[Interpret web pages#Context|context]] that Interpreter has access too.
+
+---
+
+> This document is adapted from the [Obsidian Web Clipper](https://github.com/obsidianmd/obsidian-clipper) documentation, Copyright (c) Obsidian, used under the MIT License. It has been modified for Heptabase Web Creeper.

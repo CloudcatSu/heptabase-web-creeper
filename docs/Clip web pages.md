@@ -1,9 +1,9 @@
 ---
 permalink: web-clipper/capture
 aliases:
-  - Obsidian Web Clipper/Capture web pages
+  - Heptabase Web Creeper/Capture web pages
 ---
-Once you install the [[Introduction to Obsidian Web Clipper|Web Clipper]] browser extension, you can access it in several ways, depending on your browser:
+Once you install the [[Introduction to Heptabase Web Creeper|Web Clipper]] browser extension, you can access it in several ways, depending on your browser:
 
 1. The Obsidian icon in your browser toolbar.
 2. Hotkeys, to activate the extension from your keyboard.
@@ -13,7 +13,7 @@ To save a page to Obsidian click the **Add to Obsidian** button.
 
 ## Capture a page
 
-When you open the extension, Web Clipper extracts data from the current web page following the settings in your [[Obsidian Web Clipper/Templates|template]]. You can create your own templates, and customize the output using [[variables]] and [[filters]].
+When you open the extension, Web Clipper extracts data from the current web page following the settings in your [[Heptabase Web Creeper/Templates|template]]. You can create your own templates, and customize the output using [[variables]] and [[filters]].
 
 By default Web Clipper attempts to intelligently extract only the main article content, excluding other elements on the page. However, you can override this behavior in the following ways:
 
@@ -48,7 +48,7 @@ The Web Clipper interface is divided into four sections:
 
 Header functionality includes:
 
-- **Template** dropdown to switch between your saved [[Obsidian Web Clipper/Templates|templates]] added in Web Clipper settings.
+- **Template** dropdown to switch between your saved [[Heptabase Web Creeper/Templates|templates]] added in Web Clipper settings.
 - **More (...)** button to display page variables you can use in templates.
 - **Highlighter** button to turn on [[Highlight web pages|highlighting]].
 - **Cog** button to open Web Clipper settings.
@@ -60,3 +60,6 @@ Footer functionality includes:
 - **Folder** field to define which folder to save to.
 - **Interpreter** to run [[Interpret web pages|natural language prompts]] on the page.
 
+---
+
+> This document is adapted from the [Obsidian Web Clipper](https://github.com/obsidianmd/obsidian-clipper) documentation, Copyright (c) Obsidian, used under the MIT License. It has been modified for Heptabase Web Creeper.

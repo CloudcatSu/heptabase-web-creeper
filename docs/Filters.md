@@ -1,7 +1,7 @@
 ---
 permalink: web-clipper/filters
 ---
-Filters allow you to modify [[variables]] in [[Obsidian Web Clipper/Templates|Web Clipper templates]]. Filters are applied to variables using the syntax `{{variable|filter}}`.
+Filters allow you to modify [[variables]] in [[Heptabase Web Creeper/Templates|Web Clipper templates]]. Filters are applied to variables using the syntax `{{variable|filter}}`.
 
 - Filters work for any kind of [[Variables|variable]] including `prompt`, `meta`, `selector`, and `schema` variables.
 - Filters can be chained, e.g. `{{variable|filter1|filter2}}`, and are applied in the order they are added.
@@ -380,3 +380,7 @@ Removes duplicate values from arrays and objects.
 - For arrays of objects: `[{"a":1},{"b":2},{"a":1}]|unique` returns `[{"a":1},{"b":2}]`.
 - For objects it removes properties with duplicate values, keeping the last occurrence's key.
 - For strings it returns the input unchanged.
+
+---
+
+> This document is adapted from the [Obsidian Web Clipper](https://github.com/obsidianmd/obsidian-clipper) documentation, Copyright (c) Obsidian, used under the MIT License. It has been modified for Heptabase Web Creeper.
