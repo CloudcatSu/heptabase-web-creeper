@@ -45,7 +45,7 @@
 		"message": "無 API 金鑰"
 	},
 	"apiKeysWarning": {
-		"message": "使用外部提供者即表示您同意其條款和隐私政策。解譯器請求直接發送給您選擇的提供者。Obsidian 不會收集或儲存任何關於您請求的資料。"
+		"message": "使用外部供應商即表示你同意其條款與隱私政策。解譯器請求會直接送到你選擇的供應商。Heptabase Web Creeper 不會收集或儲存任何關於你請求的資料。"
 	},
 	"appendToDaily": {
 		"message": "新增到每日筆記底部"
@@ -107,7 +107,7 @@
 		}
 	},
 	"clipboardError": {
-		"message": "Obsidian 無法存取您的剪貼簿。請嘗試依照此處的疑難排解指示操作：$1",
+		"message": "無法存取你的剪貼簿。請參考疑難排解說明：$link_start$troubleshooting$link_end$",
 		"placeholders": {
 			"1": {
 				"content": "$1"
@@ -118,10 +118,10 @@
 		"message": "關閉"
 	},
 	"commandOpenClipper": {
-		"message": "開啟 Obsidian Clipper"
+		"message": "開啟 Heptabase Web Creeper"
 	},
 	"commandQuickClip": {
-		"message": "快速擷取"
+		"message": "存到 Heptabase"
 	},
 	"commandToggleHighlighter": {
 		"message": "切換標記模式"
@@ -272,7 +272,7 @@
 		"message": "匯出屬性"
 	},
 	"exportPropertiesDescription": {
-		"message": "將 Web Clipper 屬性儲存到 $strong_start$types.json$strong_end$ 檔案，可以匯入到您的 Obsidian 儲存庫，或匯入到其他裝置上的 Web Clipper。",
+		"message": "把屬性類型定義存成 $strong_start$types.json$strong_end$ 檔案，可在其他裝置的 Heptabase Web Creeper 匯入。",
 		"placeholders": {
 			"strong_end": {
 				"content": "</strong>"
@@ -283,10 +283,10 @@
 		}
 	},
 	"extensionDescription": {
-		"message": "將網路內容以私密且穩定的格式儲存下來，供您離線存取使用。這是 Obsidian 官方推出的瀏覽器擴充套件。"
+		"message": "把完整網頁存進 Heptabase — 指定白板、加標籤，數學式保留成真正的數學區塊。改自 Obsidian Web Clipper。"
 	},
 	"extensionName": {
-		"message": "Obsidian 網頁擷取器"
+		"message": "Heptabase Web Creeper"
 	},
 	"failedToCopyText": {
 		"message": "複製文字失敗"
@@ -337,7 +337,7 @@
 		"message": "反饋"
 	},
 	"feedbackDescription": {
-		"message": "我們如何改善Web Clipper？請訪問我們的幫助頁面，您可以在那裡報告錯誤，建議功能，並獲得常見問題的幫助。"
+		"message": "想讓 Heptabase Web Creeper 更好嗎？歡迎到 GitHub 開 issue 回報問題、建議功能或尋求協助。"
 	},
 	"feedbackTitle": {
 		"message": "感謝您的反饋"
@@ -358,7 +358,7 @@
 		"message": "說明"
 	},
 	"helpDescription": {
-		"message": "了解如何使用網頁擷取器並獲得故障排除的幫助。"
+		"message": "了解如何使用 Heptabase Web Creeper 並取得疑難排解協助。"
 	},
 	"highlightInline": {
 		"message": "標記頁面內容"
@@ -409,7 +409,7 @@
 		"message": "匯入屬性"
 	},
 	"importPropertiesDescription": {
-		"message": "要從 Obsidian 匯入您的屬性，請在儲存庫中的 $strong_1_start$.obsidian$strong_1_end$ 資料夾中找到 $strong_2_start$types.json$strong_2_end$ 檔案。請注意，這個資料夾在大多數作業系統中預設是隱藏的。",
+		"message": "從 $strong_1_start$types.json$strong_1_end$ 檔案匯入屬性類型定義。",
 		"placeholders": {
 			"strong_1_end": {
 				"content": "</strong>"
@@ -556,7 +556,7 @@
 		"message": "開啟"
 	},
 	"openBehaviorDescription": {
-		"message": "選擇 Web Clipper 預設的開啟方式。"
+		"message": "選擇 Heptabase Web Creeper 預設的開啟方式。"
 	},
 	"openBehaviorTitle": {
 		"message": "開啟行為"
@@ -694,7 +694,7 @@
 		"message": "提供者"
 	},
 	"rateExtensionDescription": {
-		"message": "您喜歡Web Clipper嗎？請幫助我們給它評分。"
+		"message": "喜歡 Heptabase Web Creeper 嗎？給我們一個評分吧。"
 	},
 	"reader": {
 		"message": "閱讀器"
@@ -892,10 +892,10 @@
 		"message": "儲存"
 	},
 	"saveBehaviorDescription": {
-		"message": "選擇保存頁面的預設選項。其他選項將出現在主按鈕旁的下拉菜單中。"
+		"message": "選擇擷取頁面的預設動作。其他選項會出現在主按鈕旁的下拉選單中。"
 	},
 	"saveBehaviorLabel": {
-		"message": "保存行為"
+		"message": "儲存行為"
 	},
 	"saveFile": {
 		"message": "儲存檔案..."
@@ -1101,5 +1101,32 @@
 	},
 	"heptabaseCreateTag": {
 		"message": "建立標籤"
+	},
+	"appIntro": {
+		"message": "Heptabase Web Creeper 把完整網頁存進 Heptabase — 指定白板、加標籤，數學式保留成真正的數學區塊。改自 Obsidian Web Clipper，與 Claude Code 以 Vibe-coding 方式完成。"
+	},
+	"templateBehaviorDescription": {
+		"message": "擷取符合此範本的頁面時的預設動作。"
+	},
+	"cardTitleFormat": {
+		"message": "卡片標題"
+	},
+	"cardTitleFormatDescription": {
+		"message": "卡片標題的格式。可以使用 {{title}}、{{date}}、{{published}} 等變數，自動帶入頁面資料。"
+	},
+	"templateWhiteboards": {
+		"message": "白板"
+	},
+	"templateWhiteboardsDescription": {
+		"message": "卡片預設要放上的白板。擷取時仍可以更改。"
+	},
+	"templateTags": {
+		"message": "標籤"
+	},
+	"templateTagsDescription": {
+		"message": "卡片預設加上的標籤。輸入新名稱即可建立標籤。"
+	},
+	"contextMenuSavePage": {
+		"message": "存到 Heptabase"
 	}
 }

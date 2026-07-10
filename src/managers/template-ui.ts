@@ -11,7 +11,54 @@ import { showSettingsSection } from './settings-section-ui';
 import { updatePropertyType } from './property-types-manager';
 import { getMessage } from '../utils/i18n';
 import { parse, validateVariables, validateFilters } from '../utils/parser';
+import { MultiSelect } from '../heptabase/multi-select';
+import { checkConnection, listWhiteboards, listTags } from '../heptabase/api';
 let hasUnsavedChanges = false;
+
+let templateWhiteboardSelect: MultiSelect | null = null;
+let templateTagSelect: MultiSelect | null = null;
+
+async function initializeTemplateHeptabasePickers(editingTemplate: Template): Promise<void> {
+	const whiteboardMount = document.getElementById('template-whiteboard-multiselect');
+	const tagMount = document.getElementById('template-tag-multiselect');
+	const offline = document.getElementById('template-heptabase-offline');
+	if (whiteboardMount) whiteboardMount.textContent = '';
+	if (tagMount) tagMount.textContent = '';
+	templateWhiteboardSelect = null;
+	templateTagSelect = null;
+
+	const connected = await checkConnection();
+	if (!connected) {
+		if (offline) offline.style.display = 'block';
+		return;
+	}
+	if (offline) offline.style.display = 'none';
+
+	const [whiteboards, tags] = await Promise.all([listWhiteboards(), listTags()]);
+
+	if (whiteboardMount) {
+		templateWhiteboardSelect = new MultiSelect({
+			container: whiteboardMount,
+			placeholder: getMessage('heptabaseNoWhiteboard'),
+			searchPlaceholder: getMessage('heptabaseSearch'),
+			options: whiteboards.map(w => ({ id: w.id, name: w.name })),
+			selected: (editingTemplate.whiteboardIds || []).filter(id => whiteboards.some(w => w.id === id)),
+			onChange: () => { updateTemplateFromForm(); }
+		});
+	}
+	if (tagMount) {
+		templateTagSelect = new MultiSelect({
+			container: tagMount,
+			placeholder: getMessage('heptabaseNoTag'),
+			searchPlaceholder: getMessage('heptabaseSearch'),
+			options: tags.map(t => ({ id: t.name, name: t.name })),
+			selected: editingTemplate.tagNames || [],
+			allowCreate: true,
+			createLabel: getMessage('heptabaseCreateTag'),
+			onChange: () => { updateTemplateFromForm(); }
+		});
+	}
+}
 
 export function resetUnsavedChanges(): void {
 	hasUnsavedChanges = false;
@@ -145,11 +192,14 @@ export function showTemplateEditor(template: Template | null): void {
 			id: Date.now().toString() + Math.random().toString(36).slice(2, 11),
 			name: newTemplateName,
 			behavior: 'create',
+			saveBehavior: 'addToObsidian',
 			noteNameFormat: '{{title}}',
 			path: 'Clippings',
 			noteContentFormat: '{{content}}',
 			properties: [],
 			triggers: [],
+			whiteboardIds: [],
+			tagNames: [],
 			context: ''
 		};
 		templates.unshift(editingTemplate);
@@ -177,14 +227,8 @@ export function showTemplateEditor(template: Template | null): void {
 	if (templateName) templateName.value = editingTemplate.name;
 	if (templateProperties) templateProperties.textContent = '';
 
-	const pathInput = document.getElementById('template-path-name') as HTMLInputElement;
-	if (pathInput) {
-		pathInput.value = editingTemplate.path || '';
-		validateTemplateField(pathInput, false);
-	}
-
 	const behaviorSelect = document.getElementById('template-behavior') as HTMLSelectElement;
-	if (behaviorSelect) behaviorSelect.value = editingTemplate.behavior || 'create';
+	if (behaviorSelect) behaviorSelect.value = editingTemplate.saveBehavior || 'addToObsidian';
 
 	const noteNameFormat = document.getElementById('note-name-format') as HTMLInputElement;
 	if (noteNameFormat) {
@@ -192,11 +236,7 @@ export function showTemplateEditor(template: Template | null): void {
 		validateTemplateField(noteNameFormat, false);
 	}
 
-	const noteContentFormat = document.getElementById('note-content-format') as HTMLTextAreaElement;
-	if (noteContentFormat) {
-		noteContentFormat.value = editingTemplate.noteContentFormat || '';
-		validateTemplateField(noteContentFormat, true);
-	}
+	void initializeTemplateHeptabasePickers(editingTemplate);
 
 	const promptContextTextarea = document.getElementById('prompt-context') as HTMLTextAreaElement;
 	if (promptContextTextarea) {
@@ -204,10 +244,8 @@ export function showTemplateEditor(template: Template | null): void {
 		validateTemplateField(promptContextTextarea, true);
 	}
 
-	updateBehaviorFields();
-
 	if (behaviorSelect) {
-		behaviorSelect.addEventListener('change', updateBehaviorFields);
+		behaviorSelect.addEventListener('change', () => updateTemplateFromForm());
 	}
 
 	refreshPropertyNameSuggestions();
@@ -240,57 +278,8 @@ export function showTemplateEditor(template: Template | null): void {
 		});
 	}
 
-	const vaultSelect = document.getElementById('template-vault') as HTMLSelectElement;
-	if (vaultSelect) {
-		// Clear existing vault options
-		vaultSelect.textContent = '';
-		const lastUsedOption = document.createElement('option');
-		lastUsedOption.value = '';
-		lastUsedOption.textContent = getMessage('lastUsed');
-		vaultSelect.appendChild(lastUsedOption);
-		generalSettings.vaults.forEach(vault => {
-			const option = document.createElement('option');
-			option.value = vault;
-			option.textContent = vault;
-			vaultSelect.appendChild(option);
-		});
-		vaultSelect.value = editingTemplate.vault || '';
-	}
-
 	updateUrl('templates', editingTemplate.id);
 	updatePromptContextVisibility();
-}
-
-function updateBehaviorFields(): void {
-	const behaviorSelect = document.getElementById('template-behavior') as HTMLSelectElement;
-	const noteNameFormatContainer = document.getElementById('note-name-format-container');
-	const pathContainer = document.getElementById('path-name-container');
-	const noteNameFormat = document.getElementById('note-name-format') as HTMLInputElement;
-
-	if (behaviorSelect) {
-		const selectedBehavior = behaviorSelect.value;
-		const isDailyNote = selectedBehavior === 'append-daily' || selectedBehavior === 'prepend-daily';
-
-		if (noteNameFormatContainer) noteNameFormatContainer.style.display = isDailyNote ? 'none' : 'block';
-		if (pathContainer) pathContainer.style.display = isDailyNote ? 'none' : 'block';
-
-		if (noteNameFormat) {
-			noteNameFormat.required = !isDailyNote;
-			switch (selectedBehavior) {
-				case 'append-specific':
-				case 'prepend-specific':
-				case 'overwrite':
-					noteNameFormat.placeholder = getMessage('specificNoteName');
-					break;
-				case 'append-daily':
-				case 'prepend-daily':
-					noteNameFormat.placeholder = getMessage('dailyNoteFormat');
-					break;
-				default:
-					noteNameFormat.placeholder = getMessage('noteNameFormat');
-			}
-		}
-	}
 }
 
 export function addPropertyToEditor(name: string = '', value: string = '', id: string | null = null): HTMLElement {
@@ -498,18 +487,17 @@ export function updateTemplateFromForm(): void {
 		return;
 	}
 
+	// Heptabase always creates a new card; behavior stays 'create'.
+	template.behavior = 'create';
+	// Always capture the full page content.
+	template.noteContentFormat = '{{content}}';
+
 	const behaviorSelect = document.getElementById('template-behavior') as HTMLSelectElement;
-	if (behaviorSelect) template.behavior = behaviorSelect.value as Template['behavior'];
-
-	const isDailyNote = template.behavior === 'append-daily' || template.behavior === 'prepend-daily';
-
-	const pathInput = document.getElementById('template-path-name') as HTMLInputElement;
-	if (pathInput) template.path = pathInput.value;
+	if (behaviorSelect) template.saveBehavior = behaviorSelect.value as Template['saveBehavior'];
 
 	const noteNameFormat = document.getElementById('note-name-format') as HTMLInputElement;
 	if (noteNameFormat) {
-		if (!isDailyNote && noteNameFormat.value.trim() === '') {
-			console.error('Note name format is required for non-daily note behaviors');
+		if (noteNameFormat.value.trim() === '') {
 			noteNameFormat.setCustomValidity(getMessage('noteNameRequired'));
 			noteNameFormat.reportValidity();
 			return;
@@ -519,8 +507,8 @@ export function updateTemplateFromForm(): void {
 		}
 	}
 
-	const noteContentFormat = document.getElementById('note-content-format') as HTMLTextAreaElement;
-	if (noteContentFormat) template.noteContentFormat = noteContentFormat.value;
+	if (templateWhiteboardSelect) template.whiteboardIds = templateWhiteboardSelect.getSelected();
+	if (templateTagSelect) template.tagNames = templateTagSelect.getSelected();
 
 	const promptContextTextarea = document.getElementById('prompt-context') as HTMLTextAreaElement;
 	if (promptContextTextarea) template.context = promptContextTextarea.value;
@@ -541,9 +529,6 @@ export function updateTemplateFromForm(): void {
 	const triggersTextarea = document.getElementById('url-patterns') as HTMLTextAreaElement;
 	if (triggersTextarea) template.triggers = triggersTextarea.value.split('\n').filter(Boolean);
 
-	const vaultSelect = document.getElementById('template-vault') as HTMLSelectElement;
-	if (vaultSelect) template.vault = vaultSelect.value || undefined;
-
 	hasUnsavedChanges = true;
 }
 
@@ -555,8 +540,6 @@ function clearTemplateEditor(): void {
 	if (templateEditorTitle) templateEditorTitle.textContent = getMessage('newTemplate');
 	if (templateName) templateName.value = '';
 	if (templateProperties) templateProperties.textContent = '';
-	const pathInput = document.getElementById('template-path-name') as HTMLInputElement;
-	if (pathInput) pathInput.value = 'Clippings';
 	const triggersTextarea = document.getElementById('url-patterns') as HTMLTextAreaElement;
 	if (triggersTextarea) triggersTextarea.value = '';
 	const templateEditor = document.getElementById('template-editor');
@@ -762,17 +745,9 @@ function addValidationListener(field: HTMLInputElement | HTMLTextAreaElement | n
  * Initialize template validation on all template fields.
  */
 export function initializeTemplateValidation(): void {
-	// Note content (multiline, show line numbers)
-	const noteContentFormat = document.getElementById('note-content-format') as HTMLTextAreaElement;
-	addValidationListener(noteContentFormat, true);
-
-	// Note name format (single line)
+	// Card title format (single line)
 	const noteNameFormat = document.getElementById('note-name-format') as HTMLInputElement;
 	addValidationListener(noteNameFormat, false);
-
-	// Path/folder (single line)
-	const pathInput = document.getElementById('template-path-name') as HTMLInputElement;
-	addValidationListener(pathInput, false);
 
 	// Prompt context (multiline, show line numbers)
 	const promptContext = document.getElementById('prompt-context') as HTMLTextAreaElement;

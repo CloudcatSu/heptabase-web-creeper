@@ -45,7 +45,7 @@
 		"message": "No API key"
 	},
 	"apiKeysWarning": {
-		"message": "By using an external provider you agree to their terms and privacy policy. Interpreter requests are sent directly to the provider you choose. Obsidian does not gather or store any data about your requests."
+		"message": "By using an external provider you agree to their terms and privacy policy. Interpreter requests are sent directly to the provider you choose. Heptabase Web Creeper does not gather or store any data about your requests."
 	},
 	"appendToDaily": {
 		"message": "Add to daily note, at the bottom"
@@ -107,7 +107,7 @@
 		}
 	},
 	"clipboardError": {
-		"message": "Obsidian is not able to access your clipboard. Try the troubleshooting instructions here: $1",
+		"message": "Could not access your clipboard. See the troubleshooting instructions here: $link_start$troubleshooting$link_end$",
 		"placeholders": {
 			"1": {
 				"content": "$1"
@@ -118,10 +118,10 @@
 		"message": "Close"
 	},
 	"commandOpenClipper": {
-		"message": "Open Obsidian Clipper"
+		"message": "Open Heptabase Web Creeper"
 	},
 	"commandQuickClip": {
-		"message": "Quick clip"
+		"message": "Save to Heptabase"
 	},
 	"commandToggleHighlighter": {
 		"message": "Toggle highlighter"
@@ -272,7 +272,7 @@
 		"message": "Export properties"
 	},
 	"exportPropertiesDescription": {
-		"message": "Save Web Clipper properties to a $strong_start$types.json$strong_end$ file that can be imported into your Obsidian vault, or into Web Clipper on other devices.",
+		"message": "Save property type definitions to a $strong_start$types.json$strong_end$ file that can be imported into Heptabase Web Creeper on other devices.",
 		"placeholders": {
 			"strong_end": {
 				"content": "</strong>"
@@ -283,10 +283,10 @@
 		}
 	},
 	"extensionDescription": {
-		"message": "Save content from the web in a private and durable format that you can access offline. The official browser extension for Obsidian."
+		"message": "Save full web pages into Heptabase — pick whiteboards, add tags, keep math as real math blocks. A fork of Obsidian Web Clipper."
 	},
 	"extensionName": {
-		"message": "Obsidian Web Clipper"
+		"message": "Heptabase Web Creeper"
 	},
 	"failedToCopyText": {
 		"message": "Failed to copy text"
@@ -337,7 +337,7 @@
 		"message": "Feedback"
 	},
 	"feedbackDescription": {
-		"message": "How can we improve Web Clipper? Please visit our help page, where you can report bugs, suggest features, and get help with common issues."
+		"message": "How can we improve Heptabase Web Creeper? Please open an issue on GitHub to report bugs, suggest features, or get help."
 	},
 	"feedbackTitle": {
 		"message": "Thanks for your feedback"
@@ -358,7 +358,7 @@
 		"message": "Help"
 	},
 	"helpDescription": {
-		"message": "Learn how to use Web Clipper and get help troubleshooting."
+		"message": "Learn how to use Heptabase Web Creeper and get help troubleshooting."
 	},
 	"highlightInline": {
 		"message": "Highlight the page content"
@@ -409,7 +409,7 @@
 		"message": "Import properties"
 	},
 	"importPropertiesDescription": {
-		"message": "To import your properties from Obsidian, locate the $strong_1_start$types.json$strong_1_end$ file in the $strong_2_start$.obsidian$strong_2_end$ folder within your vault. Note this folder is hidden by default on most operating systems.",
+		"message": "Import property type definitions from a $strong_1_start$types.json$strong_1_end$ file.",
 		"placeholders": {
 			"strong_1_end": {
 				"content": "</strong>"
@@ -556,7 +556,7 @@
 		"message": "Open"
 	},
 	"openBehaviorDescription": {
-		"message": "Choose how Web Clipper opens by default."
+		"message": "Choose how Heptabase Web Creeper opens by default."
 	},
 	"openBehaviorTitle": {
 		"message": "Open behavior"
@@ -694,7 +694,7 @@
 		"message": "Providers"
 	},
 	"rateExtensionDescription": {
-		"message": "Are you enjoying Web Clipper? Help us by giving it a rating."
+		"message": "Are you enjoying Heptabase Web Creeper? Help us by giving it a rating."
 	},
 	"reader": {
 		"message": "Reader"
@@ -1101,5 +1101,32 @@
 	},
 	"heptabaseCreateTag": {
 		"message": "Create tag"
+	},
+	"appIntro": {
+		"message": "Heptabase Web Creeper saves full web pages into Heptabase — pick whiteboards, add tags, keep math as real math blocks. A fork of Obsidian Web Clipper, vibe-coded with Claude Code."
+	},
+	"templateBehaviorDescription": {
+		"message": "Default action when clipping a page that matches this template."
+	},
+	"cardTitleFormat": {
+		"message": "Card title"
+	},
+	"cardTitleFormatDescription": {
+		"message": "Format for the card title. You can use variables like {{title}}, {{date}}, and {{published}} to pre-populate data from the page."
+	},
+	"templateWhiteboards": {
+		"message": "Whiteboards"
+	},
+	"templateWhiteboardsDescription": {
+		"message": "Default whiteboards the card is placed on. You can still change this when clipping."
+	},
+	"templateTags": {
+		"message": "Tags"
+	},
+	"templateTagsDescription": {
+		"message": "Default tags added to the card. Type a new name to create a tag."
+	},
+	"contextMenuSavePage": {
+		"message": "Save to Heptabase"
 	}
 }

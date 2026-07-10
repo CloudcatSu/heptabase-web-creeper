@@ -794,7 +794,7 @@ const debouncedUpdateContextMenu = debounce(async (tabId: number) => {
 		}[] = [
 				{
 					id: "open-obsidian-clipper",
-					title: "Save this page",
+					title: browser.i18n.getMessage('contextMenuSavePage'),
 					contexts: ["page", "selection", "image", "video", "audio"]
 				},
 				{

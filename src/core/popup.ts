@@ -690,10 +690,13 @@ async function refreshFields(tabId: number, { checkTemplateTriggers = true, rebu
 			};
 
 			const matchedTemplate = await findMatchingTemplate(tab.url, getSchemaOrgData);
-			if (matchedTemplate) {
+			if (matchedTemplate && matchedTemplate.id !== currentTemplate?.id) {
 				console.log('Matched template:', matchedTemplate);
 				currentTemplate = matchedTemplate;
 				updateTemplateDropdown();
+				// Apply the matched template's Heptabase defaults and save action.
+				void initializeHeptabasePickers();
+				determineMainAction();
 			}
 		}
 
@@ -1090,6 +1093,8 @@ function refreshPopup() {
 
 function handleTemplateChange(templateId: string) {
 	currentTemplate = templates.find(t => t.id === templateId) || templates[0];
+	void initializeHeptabasePickers();
+	determineMainAction();
 	refreshFields(currentTabId!, { checkTemplateTriggers: false });
 }
 
@@ -1288,8 +1293,11 @@ function determineMainAction() {
 	// Clear existing secondary actions
 	secondaryActions.textContent = '';
 
+	// Per-template default save action overrides the global setting.
+	const effectiveBehavior = currentTemplate?.saveBehavior || loadedSettings.saveBehavior;
+
 	// Set up actions based on saved behavior
-	switch (loadedSettings.saveBehavior) {
+	switch (effectiveBehavior) {
 		case 'copyToClipboard':
 			mainButton.textContent = getMessage('copyToClipboard');
 			mainButton.onclick = () => copyContent();
@@ -1368,6 +1376,9 @@ async function initializeHeptabasePickers(): Promise<void> {
 	}
 	container.style.display = '';
 	if (offlineMessage) offlineMessage.style.display = 'none';
+	// Clear so this can safely re-run when the matched template changes.
+	whiteboardMount.textContent = '';
+	tagMount.textContent = '';
 
 	const [whiteboards, tags, lastWhiteboards, lastTags] = await Promise.all([
 		listWhiteboards(),
@@ -1376,9 +1387,19 @@ async function initializeHeptabasePickers(): Promise<void> {
 		getLocalStorage('lastSelectedTags')
 	]);
 
+	// Seed from the active template's defaults, falling back to last-used.
+	const templateWhiteboards = currentTemplate?.whiteboardIds;
+	const templateTags = currentTemplate?.tagNames;
+	const seedWhiteboards = (templateWhiteboards && templateWhiteboards.length > 0)
+		? templateWhiteboards
+		: (Array.isArray(lastWhiteboards) ? lastWhiteboards : []);
+	const seedTags = (templateTags && templateTags.length > 0)
+		? templateTags
+		: (Array.isArray(lastTags) ? lastTags : []);
+
 	const whiteboardIds = new Set(whiteboards.map(w => w.id));
-	selectedWhiteboardIds = (Array.isArray(lastWhiteboards) ? lastWhiteboards : []).filter((id: string) => whiteboardIds.has(id));
-	selectedTagNames = Array.isArray(lastTags) ? lastTags : [];
+	selectedWhiteboardIds = seedWhiteboards.filter((id: string) => whiteboardIds.has(id));
+	selectedTagNames = seedTags;
 
 	new MultiSelect({
 		container: whiteboardMount,

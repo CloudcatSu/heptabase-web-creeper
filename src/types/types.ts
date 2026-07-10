@@ -1,13 +1,19 @@
 export interface Template {
 	id: string;
 	name: string;
+	// Kept as 'create' for import/export compatibility; Heptabase always creates a new card.
 	behavior: 'create' | 'append-specific' | 'append-daily' | 'prepend-specific' | 'prepend-daily' | 'overwrite';
+	// Default save action for pages matching this template.
+	saveBehavior?: 'addToObsidian' | 'copyToClipboard' | 'saveFile';
 	noteNameFormat: string;
 	path: string;
 	noteContentFormat: string;
 	properties: Property[];
 	triggers?: string[];
 	vault?: string;
+	// Default whiteboards/tags this template drops the card onto.
+	whiteboardIds?: string[];
+	tagNames?: string[];
 	context?: string;
 }
 
