@@ -2,7 +2,7 @@
 
 [English](README.md)
 
-Heptabase Web Creeper 是一個瀏覽器擴充功能，可以完整擷取網頁內容並直接存進 [Heptabase](https://heptabase.com)——存檔時就能指定要放上哪張白板、加什麼標籤，數學式也會保留成真正的數學區塊，而不是圖片。
+Heptabase Web Creeper 是一個瀏覽器擴充功能，可以完整擷取網頁內容並直接存進 [Heptabase](https://heptabase.com)——存檔時就能指定要放上哪些白板、加哪些標籤，數學式也會保留成真正的數學區塊，而不是圖片。
 
 > 本專案 fork 自 Obsidian 官方的 [Obsidian Web Clipper](https://github.com/obsidianmd/obsidian-clipper)（MIT 授權），將存檔對象從 Obsidian 改為 Heptabase 桌面版的本機 API。Obsidian 的商標、圖示與行銷素材不包含在本專案中。
 >
@@ -11,8 +11,8 @@ Heptabase Web Creeper 是一個瀏覽器擴充功能，可以完整擷取網頁�
 ## 功能特色
 
 - **存進 Heptabase**——按一下就在你的卡片庫建立一張筆記卡
-- **白板選單**——選擇新卡片要放上哪張白板（也可以不放），會記住上次的選擇
-- **標籤選單**——存檔的同時幫卡片加上標籤
+- **白板選單**——可以一次選多張白板（也可以不放），會記住上次的選擇
+- **標籤選單**——可以一次加多個標籤，直接輸入新名稱就能建立新標籤
 - **數學式不陣亡**——LaTeX 數學式（`$...$` 和 `$$...$$`）會轉成 Heptabase 原生的數學區塊，包括維基百科的公式，連表格裡的也沒問題
 - **複雜表格也能轉**——有合併儲存格（colspan/rowspan）的表格會自動攤平成一般的 markdown 表格，不會變成一堆原始 HTML 文字
 - **純文字輸出**——儲存按鈕上方有一個滑動開關，開啟後圖片會轉成 `[Alt文字](圖片網址)` 的超連結形式，輸出就是純粹的文字
