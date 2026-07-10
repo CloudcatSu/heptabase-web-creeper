@@ -52,8 +52,13 @@
 					<div id="vault-container" style="display: none;">
 						<select id="vault-select"></select>
 					</div>
-					<input id="path-name-field" type="text" data-i18n="folder"/>
+					<input id="path-name-field" type="text" data-i18n="folder" style="display: none;"/>
 				</div>
+				<div id="heptabase-container" class="vault-path-container">
+					<select id="whiteboard-select" data-i18n-title="heptabaseWhiteboard"></select>
+					<select id="tag-select" data-i18n-title="heptabaseTag"></select>
+				</div>
+				<p id="heptabase-offline" class="error-message" style="display: none;" data-i18n="heptabaseNotRunning"></p>
 				<div id="interpreter" style="display: none;">
 					<textarea id="prompt-context" rows="3"></textarea>
 					<div class="interpreter-controls">

@@ -18,7 +18,7 @@
 		"message": "新增提供者"
 	},
 	"addToObsidian": {
-		"message": "新增到 Obsidian"
+		"message": "新增到 Heptabase"
 	},
 	"addVaultPlaceholder": {
 		"message": "按 Enter 鍵新增儲存庫"
@@ -1068,5 +1068,23 @@
 	},
 	"version": {
 		"message": "版本"
+	},
+	"heptabaseNoWhiteboard": {
+		"message": "不放白板"
+	},
+	"heptabaseNoTag": {
+		"message": "不加標籤"
+	},
+	"heptabaseWhiteboard": {
+		"message": "白板"
+	},
+	"heptabaseTag": {
+		"message": "標籤"
+	},
+	"heptabaseNotRunning": {
+		"message": "Heptabase 尚未開啟。請打開 Heptabase 桌面版並在設定啟用 CLI。"
+	},
+	"heptabaseSaveFailed": {
+		"message": "儲存到 Heptabase 失敗，請確認桌面版正在執行。"
 	}
 }

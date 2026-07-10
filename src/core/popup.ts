@@ -1,7 +1,7 @@
 import dayjs from 'dayjs';
 import { Template, Property, PromptVariable } from '../types/types';
 import { incrementStat, addHistoryEntry, getClipHistory } from '../utils/storage-utils';
-import { generateFrontmatter, saveToObsidian } from '../utils/obsidian-note-creator';
+import { generateFrontmatter } from '../utils/obsidian-note-creator';
 import { extractPageContent, initializePageContent } from '../utils/content-extractor';
 import { compileTemplate } from '../utils/template-compiler';
 import { initializeIcons, getPropertyTypeIcon } from '../icons/icons';
@@ -23,6 +23,7 @@ import { sanitizeFileName } from '../utils/string-utils';
 import { saveFile } from '../utils/file-utils';
 import { translatePage, getMessage, setupLanguageAndDirection } from '../utils/i18n';
 import { formatPropertyValue } from '../utils/shared';
+import { saveToHeptabase, listWhiteboards, listTags, checkConnection } from '../heptabase/api';
 
 interface ReaderModeResponse {
 	success: boolean;
@@ -378,6 +379,7 @@ document.addEventListener('DOMContentLoaded', async function() {
 			try {
 				// DOM-dependent initializations
 				updateVaultDropdown(loadedSettings.vaults);
+				void initializeHeptabasePickers();
 				populateTemplateDropdown();
 				setupEventListeners(currentTabId);
 				await initializeUI();
@@ -1309,16 +1311,72 @@ function determineMainAction() {
 	}
 }
 
+const HEPTABASE_NONE = '';
+
+async function initializeHeptabasePickers(): Promise<void> {
+	const whiteboardSelect = document.getElementById('whiteboard-select') as HTMLSelectElement | null;
+	const tagSelect = document.getElementById('tag-select') as HTMLSelectElement | null;
+	const offlineMessage = document.getElementById('heptabase-offline') as HTMLElement | null;
+	const container = document.getElementById('heptabase-container') as HTMLElement | null;
+	if (!whiteboardSelect || !tagSelect || !container) return;
+
+	const connected = await checkConnection();
+	if (!connected) {
+		container.style.display = 'none';
+		if (offlineMessage) offlineMessage.style.display = 'block';
+		return;
+	}
+	container.style.display = '';
+	if (offlineMessage) offlineMessage.style.display = 'none';
+
+	const [whiteboards, tags, lastWhiteboard, lastTag] = await Promise.all([
+		listWhiteboards(),
+		listTags(),
+		getLocalStorage('lastSelectedWhiteboard'),
+		getLocalStorage('lastSelectedTag')
+	]);
+
+	whiteboardSelect.textContent = '';
+	const noWhiteboard = document.createElement('option');
+	noWhiteboard.value = HEPTABASE_NONE;
+	noWhiteboard.textContent = getMessage('heptabaseNoWhiteboard');
+	whiteboardSelect.appendChild(noWhiteboard);
+	whiteboards.forEach(whiteboard => {
+		const option = document.createElement('option');
+		option.value = whiteboard.id;
+		option.textContent = whiteboard.name;
+		whiteboardSelect.appendChild(option);
+	});
+	if (lastWhiteboard && whiteboards.some(w => w.id === lastWhiteboard)) {
+		whiteboardSelect.value = lastWhiteboard;
+	}
+
+	tagSelect.textContent = '';
+	const noTag = document.createElement('option');
+	noTag.value = HEPTABASE_NONE;
+	noTag.textContent = getMessage('heptabaseNoTag');
+	tagSelect.appendChild(noTag);
+	tags.forEach(tag => {
+		const option = document.createElement('option');
+		option.value = tag.name;
+		option.textContent = tag.name;
+		tagSelect.appendChild(option);
+	});
+	if (lastTag && tags.some(t => t.name === lastTag)) {
+		tagSelect.value = lastTag;
+	}
+}
+
 async function handleClipObsidian(): Promise<void> {
 	if (!currentTemplate) return;
 
-	const vaultDropdown = document.getElementById('vault-select') as HTMLSelectElement;
 	const noteContentField = document.getElementById('note-content-field') as HTMLTextAreaElement;
 	const noteNameField = document.getElementById('note-name-field') as HTMLInputElement;
-	const pathField = document.getElementById('path-name-field') as HTMLInputElement;
+	const whiteboardSelect = document.getElementById('whiteboard-select') as HTMLSelectElement | null;
+	const tagSelect = document.getElementById('tag-select') as HTMLSelectElement | null;
 	const interpretBtn = document.getElementById('interpret-btn') as HTMLButtonElement;
 
-	if (!vaultDropdown || !noteContentField) {
+	if (!noteContentField) {
 		showError('Some required fields are missing. Please try reloading the extension.');
 		return;
 	}
@@ -1334,31 +1392,28 @@ async function handleClipObsidian(): Promise<void> {
 			}
 		}
 
-		// Gather content
-		const properties = getPropertiesFromDOM();
+		const noteName = noteNameField?.value || '';
+		const whiteboardId = whiteboardSelect?.value || undefined;
+		const tagName = tagSelect?.value || undefined;
 
-		const frontmatter = await generateFrontmatter(properties);
-		const fileContent = frontmatter + noteContentField.value;
-
-		// Save to Obsidian
-		const selectedVault = vaultDropdown.value || currentTemplate.vault || '';
-		const isDailyNote = currentTemplate.behavior === 'append-daily' || currentTemplate.behavior === 'prepend-daily';
-		const noteName = isDailyNote ? '' : noteNameField?.value || '';
-		const path = isDailyNote ? '' : pathField?.value || '';
-
-		await saveToObsidian(fileContent, noteName, path, selectedVault, currentTemplate.behavior);
+		await saveToHeptabase({
+			title: noteName,
+			markdown: noteContentField.value,
+			whiteboardId,
+			tagName
+		});
 		const tabInfo = await getCurrentTabInfo();
-		await incrementStat('addToObsidian', selectedVault, path, tabInfo.url, tabInfo.title);
+		await incrementStat('addToObsidian', whiteboardId || '', tagName || '', tabInfo.url, tabInfo.title);
 
-		lastSelectedVault = selectedVault;
-		await setLocalStorage('lastSelectedVault', lastSelectedVault);
+		await setLocalStorage('lastSelectedWhiteboard', whiteboardId || '');
+		await setLocalStorage('lastSelectedTag', tagName || '');
 
 		if (!isSidePanel) {
 			setTimeout(() => window.close(), 500);
 		}
 	} catch (error) {
 		console.error('Error in handleClipObsidian:', error);
-		showError('failedToSaveFile');
+		showError(getMessage('heptabaseSaveFailed'));
 		throw error;
 	}
 }

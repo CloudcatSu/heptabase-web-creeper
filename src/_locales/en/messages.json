@@ -18,7 +18,7 @@
 		"message": "Add provider"
 	},
 	"addToObsidian": {
-		"message": "Add to Obsidian"
+		"message": "Add to Heptabase"
 	},
 	"addVaultPlaceholder": {
 		"message": "Press enter to add a vault"
@@ -1068,5 +1068,23 @@
 	},
 	"version": {
 		"message": "Version"
+	},
+	"heptabaseNoWhiteboard": {
+		"message": "No whiteboard"
+	},
+	"heptabaseNoTag": {
+		"message": "No tag"
+	},
+	"heptabaseWhiteboard": {
+		"message": "Whiteboard"
+	},
+	"heptabaseTag": {
+		"message": "Tag"
+	},
+	"heptabaseNotRunning": {
+		"message": "Heptabase is not running. Open the Heptabase desktop app and enable CLI access in settings."
+	},
+	"heptabaseSaveFailed": {
+		"message": "Failed to save to Heptabase. Make sure the desktop app is running."
 	}
 }
