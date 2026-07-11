@@ -6,7 +6,7 @@ Web Creeper talks to the Heptabase desktop app's local API. Check that:
 
 1. The Heptabase desktop app is **open**.
 2. CLI / local API access is **enabled** in Heptabase's settings.
-3. The native messaging host is installed — see the [full install steps in the introduction](introduction.md#install).
+3. The native messaging host is installed — see the [full install guide in the introduction](introduction.md#install-guide-no-coding-background-needed).
 4. You restarted Chrome after installing the host.
 
 The extension refreshes the local server's token automatically, so a token error usually just means Heptabase isn't running or the host isn't installed.

@@ -26,27 +26,11 @@ Heptabase Web Creeper 是一個瀏覽器擴充功能，可以完整擷取網頁�
 - 使用時 Heptabase 桌面版必須開著，並在設定中啟用 CLI 存取。
 - 隨附一個小型的 native messaging host（原生訊息幫手程式），會自動從 `~/.heptabase/local-server-token` 讀取本機伺服器的連接埠和通行證——不需要手動設定 token，Heptabase 重開後也會自動重新連上。
 
-## 安裝方式（開發版）
+## 安裝方式
 
-1. 建置擴充功能：
+目前還沒上架 Chrome 線上商店,需要手動安裝一次。文件裡有給**沒有程式背景的人**看的完整 **Mac 與 Windows** 圖文教學:**[安裝教學](docs/zh-TW/introduction.md#安裝教學給沒有程式背景的人)**（[English](docs/en/introduction.md#install-guide-no-coding-background-needed)）。
 
-   ```
-   npm install
-   npm run build:chrome
-   ```
-
-2. 安裝 native messaging host（macOS、Chrome）：
-
-   ```
-   ./native-host/install-chrome-host.sh
-   ```
-
-3. 把擴充功能載入 Chrome：
-   - 開啟 `chrome://extensions`
-   - 打開右上角的**開發人員模式**
-   - 點**載入未封裝項目**，選擇 `dist` 資料夾
-
-4. 完全關閉 Chrome 再重開，讓它讀到剛註冊的 native messaging host。
+簡述:先裝 [Node.js](https://nodejs.org),接著 `npm install`、`npm run build:chrome`,再依系統跑 native-host 安裝腳本(macOS 用 `native-host/install-chrome-host.sh`、Windows 用 `native-host/install-chrome-host.ps1`),然後在 `chrome://extensions` 打開開發人員模式、載入 `dist` 資料夾,最後重開 Chrome。
 
 Safari 版在規劃中，但目前尚未推出。
 

@@ -26,27 +26,11 @@ The extension talks to the **Heptabase desktop app's local HTTP server** (the sa
 - The Heptabase desktop app must be running, with CLI access enabled in its settings.
 - A small native messaging host reads the local server's port and token from `~/.heptabase/local-server-token`, so the extension connects automatically — no manual token setup, and it recovers by itself when the app restarts.
 
-## Install (development)
+## Install
 
-1. Build the extension:
+Not on the Chrome Web Store yet — install it manually (once). There's a full, beginner-friendly guide for **Mac and Windows** in the docs: **[Install guide](docs/en/introduction.md#install-guide-no-coding-background-needed)** ([繁體中文](docs/zh-TW/introduction.md#安裝教學給沒有程式背景的人)).
 
-   ```
-   npm install
-   npm run build:chrome
-   ```
-
-2. Install the native messaging host (macOS, Chrome):
-
-   ```
-   ./native-host/install-chrome-host.sh
-   ```
-
-3. Load the extension in Chrome:
-   - Open `chrome://extensions`
-   - Enable **Developer mode**
-   - Click **Load unpacked** and select the `dist` directory
-
-4. Restart Chrome so it picks up the native messaging host.
+In short: install [Node.js](https://nodejs.org), then `npm install` and `npm run build:chrome`, run the native-host installer for your OS (`native-host/install-chrome-host.sh` on macOS, `native-host/install-chrome-host.ps1` on Windows), load the `dist` folder via `chrome://extensions` → Developer mode → Load unpacked, and restart Chrome.
 
 A Safari version is on the roadmap but not available yet.
 

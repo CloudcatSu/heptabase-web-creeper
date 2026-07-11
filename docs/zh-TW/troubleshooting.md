@@ -6,7 +6,7 @@ Web Creeper 透過 Heptabase 桌面版的本機 API 溝通。請確認:
 
 1. Heptabase 桌面版**有開著**。
 2. Heptabase 設定中**啟用了** CLI / 本機 API 存取。
-3. 已安裝 native messaging host——完整安裝步驟見[介紹頁的「安裝步驟」](introduction.md#安裝步驟)。
+3. 已安裝 native messaging host——完整安裝步驟見[介紹頁的安裝教學](introduction.md#安裝教學給沒有程式背景的人)。
 4. 安裝 host 後有重新啟動 Chrome。
 
 擴充功能會自動更新本機伺服器的 token,所以出現 token 錯誤通常只代表 Heptabase 沒開,或 host 沒安裝。

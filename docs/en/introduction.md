@@ -8,28 +8,71 @@ This is a tool vibe-coded by a designer together with Claude Code, so it surely 
 
 A Safari version is in the works — please stay tuned.
 
-## Requirements
+## Install guide (no coding background needed)
 
-Web Creeper talks to the **Heptabase desktop app's local API**, so you need the Heptabase desktop app open with CLI access enabled. This is a development build for now, installed from source.
+Web Creeper isn't on the Chrome Web Store yet, so you install it **manually once** (after that you're done). It's just "copy-paste a few commands" — you don't need to understand any code. Steps for **Mac** and **Windows** are below.
 
-### Install
+You'll need the Chrome browser. Once installed, the **Heptabase desktop app must be open** whenever you use it.
 
-These steps use macOS + Chrome:
+### Step 1: three shared prerequisites (both Mac and Windows)
 
-1. **Enable Heptabase's local API**: open the Heptabase desktop app, enable CLI / local API access in its settings, and keep the app running.
-2. **Build the extension** (requires [Node.js](https://nodejs.org)): from the project folder run
+**A. Turn on Heptabase's local connection**
+Open the Heptabase desktop app → go to settings → enable "CLI / local API" access → keep Heptabase running.
+
+**B. Install Node.js (a free tool that lets the helper run — just once)**
+Go to [nodejs.org](https://nodejs.org) → download the **LTS** version → open the installer → click Next through to the end.
+
+**C. Download this project's files**
+Go to the [project page](https://github.com/CloudcatSu/heptabase-web-creeper) → click the green **Code** button → choose **Download ZIP** → **unzip it** and put the folder somewhere you can find (e.g. the Desktop).
+
+---
+
+### Mac install
+
+1. Open **Terminal**: press `⌘ + Space`, type "Terminal", press Enter.
+2. Type `cd`, then **a space**, then **drag the unzipped folder** into the Terminal window, and press Enter. (This switches into the project folder.)
+3. Copy-paste this line, press Enter, and wait for it to finish (may take a minute or two):
    ```
    npm install
+   ```
+4. Copy-paste this line, press Enter, and wait:
+   ```
    npm run build:chrome
    ```
-   This produces a `dist/` folder.
-3. **Install the native messaging host** (lets the extension connect to Heptabase automatically):
+5. Copy-paste this line and press Enter:
    ```
    ./native-host/install-chrome-host.sh
    ```
-   It reads the local server's port and token automatically, so you never enter a token by hand — and it reconnects on its own when Heptabase restarts.
-4. **Load the extension in Chrome**: open `chrome://extensions` → turn on **Developer mode** (top right) → click **Load unpacked** → choose the `dist` folder.
-5. **Fully quit and reopen Chrome** so it picks up the native messaging host.
+6. Open Chrome, type `chrome://extensions` in the address bar → turn on **Developer mode** (top right) → click **Load unpacked** → choose the **`dist`** folder inside the project folder.
+7. **Fully quit and reopen Chrome** (close all of Chrome, not just the tab).
+
+Done! Click the toolbar icon to use it.
+
+---
+
+### Windows install
+
+1. Open the unzipped project folder. Hold `Shift` + right-click on **empty space** inside it → choose **Open in Terminal** or **Open PowerShell window here**.
+2. Copy-paste this line, press Enter, and wait for it to finish (may take a minute or two):
+   ```
+   npm install
+   ```
+3. Copy-paste this line, press Enter, and wait:
+   ```
+   npm run build:chrome
+   ```
+4. Copy-paste this line and press Enter:
+   ```
+   powershell -ExecutionPolicy Bypass -File .\native-host\install-chrome-host.ps1
+   ```
+5. Open Chrome, type `chrome://extensions` in the address bar → turn on **Developer mode** (top right) → click **Load unpacked** → choose the **`dist`** folder inside the project folder.
+6. **Fully quit and reopen Chrome** (close all of Chrome, not just the tab).
+
+Done! Click the toolbar icon to use it.
+
+---
+
+The helper installed above reads Heptabase's local server port and token automatically, so you **never enter any token by hand** — and it reconnects on its own when Heptabase restarts.
 
 If Heptabase is not running, the clipper still opens but shows a notice instead of the whiteboard and tag pickers.
 

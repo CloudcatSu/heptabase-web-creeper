@@ -8,28 +8,71 @@ Heptabase Web Creeper 是一個瀏覽器擴充功能,可以完整擷取網頁內
 
 Safari 版本開發進度等待中。
 
-## 使用需求
+## 安裝教學(給沒有程式背景的人)
 
-Web Creeper 透過 **Heptabase 桌面版的本機 API** 溝通,所以需要 Heptabase 桌面版開著並啟用 CLI。目前是開發版,需自行從原始碼安裝。
+Web Creeper 目前還沒上架 Chrome 線上商店,所以要**手動安裝一次**(裝好之後就不用再弄了)。整個過程就是「複製貼上幾行指令」,照著做即可,不需要懂程式。以下分 **Mac** 和 **Windows** 兩種。
 
-### 安裝步驟
+需要用到 Chrome 瀏覽器。安裝好之後,每次使用時 **Heptabase 桌面版都要開著**。
 
-以下以 macOS + Chrome 為例:
+### 第一步:三個共同的準備(Mac、Windows 都要做)
 
-1. **啟用 Heptabase 的本機 API**:打開 Heptabase 桌面版,在設定裡啟用 CLI / 本機 API 存取,並保持 App 開著。
-2. **建置擴充功能**(需要 [Node.js](https://nodejs.org)):在專案資料夾執行
+**A. 開啟 Heptabase 的本機連線**
+打開 Heptabase 桌面版 →進到設定 →啟用「CLI / 本機 API」存取 →讓 Heptabase 保持開著。
+
+**B. 安裝 Node.js(一個讓小工具能運作的免費軟體,裝一次就好)**
+到 [nodejs.org](https://nodejs.org) →下載標示 **LTS** 的版本 →打開下載的安裝檔 →一路按「下一步 / Next」裝到底。
+
+**C. 下載本專案的檔案**
+到 [專案頁面](https://github.com/CloudcatSu/heptabase-web-creeper) →點綠色的 **Code** 按鈕 →選 **Download ZIP** →下載後**解壓縮**,把資料夾放到你找得到的地方(例如「桌面」)。
+
+---
+
+### Mac 安裝步驟
+
+1. 打開「**終端機**」:按 `⌘ + 空白鍵`,輸入「終端機」,按 Enter 打開。
+2. 在終端機輸入 `cd`,**再打一個空格**,然後把剛剛解壓縮的資料夾**直接拖進終端機視窗**,按 Enter。(這一步是切換到專案資料夾)
+3. 複製下面這行貼上,按 Enter,等它跑完(可能要一兩分鐘):
    ```
    npm install
+   ```
+4. 再複製這行貼上,按 Enter,等它跑完:
+   ```
    npm run build:chrome
    ```
-   會產生一個 `dist/` 資料夾。
-3. **安裝 native messaging host**(讓擴充功能自動連上 Heptabase):
+5. 再複製這行貼上,按 Enter:
    ```
    ./native-host/install-chrome-host.sh
    ```
-   它會自動讀取本機伺服器的連接埠和通行證,所以你永遠不用手動輸入 token,Heptabase 重開後也會自動重新連上。
-4. **把擴充功能載入 Chrome**:開 `chrome://extensions` → 打開右上角「開發人員模式」→ 點「載入未封裝項目」→ 選 `dist` 資料夾。
-5. **完全關閉 Chrome 再重開**,讓它讀到剛註冊的 native messaging host。
+6. 打開 Chrome,在網址列輸入 `chrome://extensions` 按 Enter →打開右上角的「**開發人員模式**」→點「**載入未封裝項目**」→選專案資料夾裡的 **`dist`** 資料夾。
+7. **完全關閉 Chrome 再重新打開**(整個 Chrome 都關掉,不是只關分頁)。
+
+完成!之後點工具列上的圖示就能用了。
+
+---
+
+### Windows 安裝步驟
+
+1. 打開剛剛解壓縮的專案資料夾,在資料夾內的**空白處**按住 `Shift` + 滑鼠右鍵 →選「**在終端機中開啟**」或「**在這裡開啟 PowerShell 視窗**」。
+2. 複製下面這行貼上,按 Enter,等它跑完(可能要一兩分鐘):
+   ```
+   npm install
+   ```
+3. 再複製這行貼上,按 Enter,等它跑完:
+   ```
+   npm run build:chrome
+   ```
+4. 再複製這行貼上,按 Enter:
+   ```
+   powershell -ExecutionPolicy Bypass -File .\native-host\install-chrome-host.ps1
+   ```
+5. 打開 Chrome,在網址列輸入 `chrome://extensions` 按 Enter →打開右上角的「**開發人員模式**」→點「**載入未封裝項目**」→選專案資料夾裡的 **`dist`** 資料夾。
+6. **完全關閉 Chrome 再重新打開**(整個 Chrome 都關掉,不是只關分頁)。
+
+完成!之後點工具列上的圖示就能用了。
+
+---
+
+安裝時的那個小工具會自動讀取 Heptabase 本機伺服器的連接埠和通行證,所以你**永遠不用手動輸入任何 token**,Heptabase 重開後也會自動重新連上。
 
 如果 Heptabase 沒開,擴充功能仍會開啟,但會顯示提示,不會顯示白板和標籤選單。
 
