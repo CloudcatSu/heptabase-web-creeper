@@ -107,12 +107,7 @@
 		}
 	},
 	"clipboardError": {
-		"message": "Could not access your clipboard. See the troubleshooting instructions here: $link_start$troubleshooting$link_end$",
-		"placeholders": {
-			"1": {
-				"content": "$1"
-			}
-		}
+		"message": "Could not access your clipboard. See the troubleshooting docs on GitHub."
 	},
 	"close": {
 		"message": "Close"

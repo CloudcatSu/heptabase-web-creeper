@@ -107,12 +107,7 @@
 		}
 	},
 	"clipboardError": {
-		"message": "無法存取你的剪貼簿。請參考疑難排解說明：$link_start$troubleshooting$link_end$",
-		"placeholders": {
-			"1": {
-				"content": "$1"
-			}
-		}
+		"message": "無法存取你的剪貼簿。請參考 GitHub 上的疑難排解說明。"
 	},
 	"close": {
 		"message": "關閉"
