@@ -211,7 +211,7 @@ label {
 		gap: 6px;
 		font-weight: 600;
 		font-size: var(--font-ui-medium);
-		margin-bottom: 16px;
+		margin-bottom: 12px;
 		padding: 0 0 0 0.425rem;
 		cursor: pointer;
 		user-select: none;
@@ -219,6 +219,12 @@ label {
 		.logo {
 			height: 20px;
 		}
+	}
+
+	.sidebar-intro {
+		margin: 0 0 16px 0;
+		padding: 0 0.425rem;
+		line-height: 1.5;
 	}
 
 	@media (max-width: 768px) {

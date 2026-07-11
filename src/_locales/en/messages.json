@@ -1098,7 +1098,7 @@
 		"message": "Create tag"
 	},
 	"appIntro": {
-		"message": "Heptabase Web Creeper saves full web pages into Heptabase — pick whiteboards, add tags, keep math as real math blocks. A fork of Obsidian Web Clipper, vibe-coded with Claude Code."
+		"message": "Heptabase Web Creeper saves full web pages into Heptabase<br>pick whiteboards, add tags, keep math as real math blocks.<br>A fork of Obsidian Web Clipper, vibe-coded with Claude Code."
 	},
 	"templateBehaviorDescription": {
 		"message": "Default action when clipping a page that matches this template."

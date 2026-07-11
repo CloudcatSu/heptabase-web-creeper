@@ -63,15 +63,13 @@ export async function setLanguage(language: string): Promise<void> {
 
 // Helper function to match browser language to available languages
 export function matchBrowserLanguage(): string {
-	const browserLang = browser.i18n.getUILanguage().toLowerCase().split('-')[0]; // Get base language code
-	const availableLangs = getAvailableLanguages()
-		.map(lang => lang.code)
-		.filter(code => code !== ''); // Exclude system default option
+	// e.g. "zh-TW", "zh-Hant", "en-US"
+	const base = browser.i18n.getUILanguage().toLowerCase().split('-')[0];
 
-	// If browser language matches an available language, use it
-	if (availableLangs.includes(browserLang)) {
-		return browserLang;
-	}
+	// We ship only English and Traditional Chinese, so map any Chinese
+	// variant (zh, zh-TW, zh-CN, zh-Hant, …) to Traditional Chinese.
+	if (base === 'zh') return 'zh_TW';
+	if (base === 'en') return 'en';
 
 	// Otherwise default to English
 	return 'en';

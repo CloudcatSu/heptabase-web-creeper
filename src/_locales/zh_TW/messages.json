@@ -1098,7 +1098,7 @@
 		"message": "建立標籤"
 	},
 	"appIntro": {
-		"message": "Heptabase Web Creeper 把完整網頁存進 Heptabase — 指定白板、加標籤，數學式保留成真正的數學區塊。改自 Obsidian Web Clipper，與 Claude Code 以 Vibe-coding 方式完成。"
+		"message": "Heptabase Web Creeper 把完整網頁存進 Heptabase<br>指定白板、加標籤，數學式保留成真正的數學區塊。<br>改自 Obsidian Web Clipper，與 Claude Code 以 Vibe-coding 方式完成。"
 	},
 	"templateBehaviorDescription": {
 		"message": "擷取符合此範本的頁面時的預設動作。"
