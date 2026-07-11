@@ -12,7 +12,6 @@ const commandNameToMessageKey: { [key: string]: string } = {
 	// chrome default command
 	'_execute_action': 'commandOpenClipper',
 	'quick_clip': 'commandQuickClip',
-	'toggle_highlighter': 'commandToggleHighlighter',
 	'toggle_reader': 'commandToggleReader'
 };
 

@@ -110,24 +110,33 @@ async function prepareTemplateForSave(template: Template): Promise<[string[], st
 	return [chunks, null];
 }
 
+// Standard metadata properties every template starts with, so a fresh clip
+// captures the usual page fields (title, source, author, …) out of the box.
+export function defaultTemplateProperties(): Template['properties'] {
+	const pid = () => Date.now().toString() + Math.random().toString(36).slice(2, 11);
+	return [
+		{ id: pid(), name: 'title', value: '{{title}}' },
+		{ id: pid(), name: 'source', value: '{{url}}' },
+		{ id: pid(), name: 'author', value: '{{author}}' },
+		{ id: pid(), name: 'published', value: '{{published}}' },
+		{ id: pid(), name: 'created', value: '{{date}}' },
+		{ id: pid(), name: 'description', value: '{{description}}' }
+	];
+}
+
 export function createDefaultTemplate(): Template {
 	return {
 		id: Date.now().toString() + Math.random().toString(36).slice(2, 11),
 		name: getMessage('defaultTemplateName'),
 		behavior: 'create',
+		saveBehavior: 'addToObsidian',
 		noteNameFormat: '{{title}}',
 		path: 'Clippings',
 		noteContentFormat: '{{content}}',
 		context: "",
-		properties: [
-			{ id: Date.now().toString() + Math.random().toString(36).slice(2, 11), name: 'title', value: '{{title}}' },
-			{ id: Date.now().toString() + Math.random().toString(36).slice(2, 11), name: 'source', value: '{{url}}' },
-			{ id: Date.now().toString() + Math.random().toString(36).slice(2, 11), name: 'author', value: '{{author|split:", "|wikilink|join}}' },
-			{ id: Date.now().toString() + Math.random().toString(36).slice(2, 11), name: 'published', value: '{{published}}' },
-			{ id: Date.now().toString() + Math.random().toString(36).slice(2, 11), name: 'created', value: '{{date}}' },
-			{ id: Date.now().toString() + Math.random().toString(36).slice(2, 11), name: 'description', value: '{{description}}' },
-			{ id: Date.now().toString() + Math.random().toString(36).slice(2, 11), name: 'tags', value: 'clippings' }
-		],
+		properties: defaultTemplateProperties(),
+		whiteboardIds: [],
+		tagNames: [],
 		triggers: []
 	};
 }

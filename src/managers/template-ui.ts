@@ -1,5 +1,5 @@
 import { Template, Property } from '../types/types';
-import { deleteTemplate, templates, editingTemplateIndex, saveTemplateSettings, setEditingTemplateIndex, loadTemplates } from './template-manager';
+import { deleteTemplate, templates, editingTemplateIndex, saveTemplateSettings, setEditingTemplateIndex, loadTemplates, defaultTemplateProperties } from './template-manager';
 import { initializeIcons, getPropertyTypeIcon } from '../icons/icons';
 import { escapeValue, unescapeValue } from '../utils/string-utils';
 import { generalSettings } from '../utils/storage-utils';
@@ -196,7 +196,7 @@ export function showTemplateEditor(template: Template | null): void {
 			noteNameFormat: '{{title}}',
 			path: 'Clippings',
 			noteContentFormat: '{{content}}',
-			properties: [],
+			properties: defaultTemplateProperties(),
 			triggers: [],
 			whiteboardIds: [],
 			tagNames: [],
