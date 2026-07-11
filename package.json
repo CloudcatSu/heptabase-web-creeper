@@ -1,6 +1,6 @@
 {
 	"name": "heptabase-web-creeper",
-	"version": "1.1.0",
+	"version": "1.1.1",
 	"description": "Web clipper for Heptabase. A fork of Obsidian Web Clipper (MIT).",
 	"bin": {
 		"heptabase-web-creeper": "./dist/cli.cjs"
