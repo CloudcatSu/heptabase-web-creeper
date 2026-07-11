@@ -48,25 +48,11 @@ The extension talks to the **Heptabase desktop app's local HTTP server** (the sa
 
 4. Restart Chrome so it picks up the native messaging host.
 
-Safari support is planned; the upstream project already ships a Safari manifest and Xcode project.
+A Safari version is on the roadmap but not available yet.
 
 ## Documentation
 
 Full guides (English and Traditional Chinese) are in [`docs/`](docs/README.md) — introduction, clipping, templates, variables & filters, interpreter, and troubleshooting.
-
-## Develop
-
-Build all targets (Chromium / Firefox / Safari):
-
-```
-npm run build
-```
-
-Run tests:
-
-```
-npm test
-```
 
 ## Third-party libraries
 
@@ -83,6 +69,6 @@ Heptabase Web Creeper is open source under the [MIT License](LICENSE).
 
 Based on [Obsidian Web Clipper](https://github.com/obsidianmd/obsidian-clipper), Copyright (c) 2024 Obsidian, MIT License. Per the upstream project's terms, all Obsidian trademarks, icons, marketing copy, and other marketing assets are excluded from the MIT license and are not included here.
 
-Built as a Vibe-Coding collaboration between [Cloud Su (Firewater Smithy)](https://www.firewatersmithy.com) and Claude Code.
+Built as a Vibe-Coding collaboration between [Cloud ShengFeng Su](https://sushengfeng.wixsite.com/cloud-su-portfolio) and Claude Code.
 
 This project is not affiliated with or endorsed by Obsidian or Heptabase.

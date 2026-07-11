@@ -4,13 +4,32 @@ Heptabase Web Creeper is a browser extension that captures the full content of a
 
 It is a fork of [Obsidian Web Clipper](https://github.com/obsidianmd/obsidian-clipper) (MIT), with the save target changed from Obsidian to the Heptabase desktop app. The upstream highlighter feature was removed on purpose to keep the tool simple: you clip, you get the whole page.
 
+This is a tool vibe-coded by a designer together with Claude Code, so it surely still has rough edges. If you run into any problems or have suggestions, please don't hesitate to share them.
+
+A Safari version is in the works — please stay tuned.
+
 ## Requirements
 
-Web Creeper talks to the **Heptabase desktop app's local API**. For it to work:
+Web Creeper talks to the **Heptabase desktop app's local API**, so you need the Heptabase desktop app open with CLI access enabled. This is a development build for now, installed from source.
 
-1. The Heptabase desktop app must be running.
-2. CLI / local API access must be enabled in Heptabase's settings.
-3. The native messaging host must be installed (see the [README](../../README.md#install-development)). It reads the local server's port and token automatically, so you never enter a token by hand — and it reconnects on its own when Heptabase restarts.
+### Install
+
+These steps use macOS + Chrome:
+
+1. **Enable Heptabase's local API**: open the Heptabase desktop app, enable CLI / local API access in its settings, and keep the app running.
+2. **Build the extension** (requires [Node.js](https://nodejs.org)): from the project folder run
+   ```
+   npm install
+   npm run build:chrome
+   ```
+   This produces a `dist/` folder.
+3. **Install the native messaging host** (lets the extension connect to Heptabase automatically):
+   ```
+   ./native-host/install-chrome-host.sh
+   ```
+   It reads the local server's port and token automatically, so you never enter a token by hand — and it reconnects on its own when Heptabase restarts.
+4. **Load the extension in Chrome**: open `chrome://extensions` → turn on **Developer mode** (top right) → click **Load unpacked** → choose the `dist` folder.
+5. **Fully quit and reopen Chrome** so it picks up the native messaging host.
 
 If Heptabase is not running, the clipper still opens but shows a notice instead of the whiteboard and tag pickers.
 

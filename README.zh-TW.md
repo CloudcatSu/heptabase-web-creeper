@@ -48,25 +48,11 @@ Heptabase Web Creeper 是一個瀏覽器擴充功能，可以完整擷取網頁�
 
 4. 完全關閉 Chrome 再重開，讓它讀到剛註冊的 native messaging host。
 
-Safari 版在規劃中；上游專案已經附有 Safari 的 manifest 和 Xcode 專案，基礎是現成的。
+Safari 版在規劃中，但目前尚未推出。
 
 ## 說明文件
 
 完整說明(繁體中文與英文)在 [`docs/`](docs/README.md)——介紹、擷取網頁、範本、變數與過濾器、解譯器、疑難排解。
-
-## 開發
-
-建置所有目標（Chromium / Firefox / Safari）：
-
-```
-npm run build
-```
-
-執行測試：
-
-```
-npm test
-```
 
 ## 使用的第三方函式庫
 
@@ -83,6 +69,6 @@ Heptabase Web Creeper 以 [MIT 授權](LICENSE) 開源。
 
 本專案基於 [Obsidian Web Clipper](https://github.com/obsidianmd/obsidian-clipper)（Copyright (c) 2024 Obsidian，MIT 授權）。依上游專案的條款，Obsidian 的所有商標、圖示、行銷文案與其他行銷素材均不在 MIT 授權範圍內，本專案亦未使用。
 
-由 [Cloud Su（火水造物）](https://www.firewatersmithy.com) 與 Claude Code 以 Vibe-Coding 方式協作打造。
+由 [蘇聖峰 Cloud](https://sushengfeng.wixsite.com/cloud-su-portfolio) 與 Claude Code 以 Vibe-Coding 方式協作打造。
 
 本專案與 Obsidian、Heptabase 均無隸屬或背書關係。

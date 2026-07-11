@@ -1,81 +1,45 @@
-# Variables & filters
+# Variables & filters (advanced)
 
-Templates can use **variables** to pull data from the current page, and **filters** to transform that data. Variables work in the **card title**, **properties**, and **interpreter context**. Open the `...` menu in the extension to inspect the current page's variables.
+> This is an advanced feature. For everyday use the default template is all you need, and you can skip this page entirely. You only reach for this when you want to **customize a template** — e.g. make the card title include the author, or put the published date in a property.
 
-## Variable types
+## What a variable is
 
-### Preset variables
+A "variable" is one of those `{{...}}` tags you see in a template. When you save, Web Creeper replaces it with the matching data from the page.
 
-Generated automatically from the page. `{{content}}` is the main one — the extracted article content (or your selection, if any) in Markdown.
+For example, if you set the card title to `{{title}}`, saving replaces it with that page's title. Properties work the same way: an `author` property with the value `{{author}}` fills in the author automatically.
 
-| Variable | Description |
+That's why the default template can pull in a Wikipedia page's title, author, and published date — those property values are pre-filled with variables.
+
+## Common variables
+
+Drop these into a template's card title or property values:
+
+| Variable | Replaced with |
 | --- | --- |
-| `{{author}}` | Author of the page |
-| `{{content}}` | Article content or selection, in Markdown |
-| `{{contentHtml}}` | Article content or selection, in HTML |
-| `{{date}}` | Current date (format with the `date` filter) |
-| `{{description}}` | Description or excerpt |
-| `{{domain}}` | Domain |
-| `{{favicon}}` | Favicon URL |
-| `{{fullHtml}}` | Unprocessed HTML of the full page |
-| `{{image}}` | Social share image URL |
-| `{{published}}` | Published date (format with the `date` filter) |
-| `{{selection}}` | Selection in Markdown |
-| `{{selectionHtml}}` | Selection in HTML |
-| `{{site}}` | Site name or publisher |
-| `{{title}}` | Title of the page |
-| `{{time}}` | Current date and time |
-| `{{url}}` | Current URL |
-| `{{words}}` | Word count |
+| `{{title}}` | Page title |
+| `{{author}}` | Author |
+| `{{url}}` | URL |
+| `{{published}}` | Published date |
+| `{{description}}` | Page description / excerpt |
+| `{{site}}` | Site name |
+| `{{domain}}` | Domain (e.g. `wikipedia.org`) |
+| `{{date}}` | Today's date |
+| `{{content}}` | The page's main content (this is the card body) |
 
-### Selector variables
+## Filters (more advanced — for fine-tuning format)
 
-Extract content from a specific element with a CSS selector:
-
-- `{{selector:.article-title}}` — text content of the first match.
-- `{{selectorHtml:.article-body}}` — HTML content.
-- Attributes: `{{selector:a.author?href}}` returns the `href` attribute.
-
-### Meta variables
-
-Read `<meta>` tags: `{{meta:name:author}}` or `{{meta:property:og:title}}`.
-
-### Schema.org variables
-
-Read structured data: `{{schema:@Recipe:name}}`, and array access like `{{schema:@Recipe:recipeIngredient}}`.
-
-### Prompt variables
-
-Use natural language, powered by the [interpreter](interpreter.md): `{{"a three-bullet summary"}}`. The double quotes distinguish a prompt from a preset variable. Prompt variables run only after the interpreter has processed the page, and can be post-processed with filters.
-
-## Filters
-
-Filters transform a variable's value with the pipe syntax:
+Filters transform a variable's value; add one after the variable with a `|`:
 
 ```
 {{variable|filter}}
-{{variable|filter:parameter}}
-{{variable|filter1|filter2}}
 ```
 
-Filters chain left to right. The filter system is inherited unchanged from Obsidian Web Clipper, so filter behavior is identical.
+A few useful examples:
 
-Common filters, by purpose:
+- `{{published|date:"YYYY/MM/DD"}}` — format the published date as `2026/07/11`.
+- `{{title|upper}}` — uppercase the title.
+- `{{author|capitalize}}` — capitalize the author.
 
-- **Text**: `upper`, `lower`, `capitalize`, `title`, `trim`, `replace`, `replace_tags`, `remove_html`, `strip_md`, `slice`, `truncate`, `pad`.
-- **Dates**: `date` (e.g. `{{published|date:"YYYY-MM-DD"}}`), `date_modify`.
-- **Markdown & structure**: `markdown`, `blockquote`, `callout`, `list` (`|list:numbered`, `|list:task`), `table`, `footnote`, `link`, `image`, `wikilink`.
-- **Numbers**: `round`, `number_format`.
-- **Lists & objects**: `split`, `join`, `map`, `filter`, `first`, `last`, `unique`, `length`, `template`.
-- **Encoding**: `safe_name`, `slugify`, `uri`, `stripslashes`, `html_to_json`.
+Filters can be chained (`{{variable|filter1|filter2}}`). This system is inherited unchanged from Obsidian Web Clipper; the full filter list is in the [upstream docs](https://github.com/obsidianmd/obsidian-clipper/tree/main/docs), with identical names and behavior.
 
-### Examples
-
-```
-{{title|safe_name}}
-{{published|date:"YYYY/MM/DD"}}
-{{"key takeaways"|list}}
-{{author|capitalize}}
-```
-
-A fuller filter reference is available in the upstream [Obsidian Web Clipper docs](https://github.com/obsidianmd/obsidian-clipper/tree/main/docs); the syntax and filter names are the same here.
+If this doesn't click, that's fine — the default template saves cards just fine. This page is purely for people who want to customize deeply.

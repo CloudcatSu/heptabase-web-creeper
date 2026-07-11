@@ -16,7 +16,7 @@ Once enabled, templates can use prompt variables — natural-language queries in
 
 Prompts run through your chosen model and are replaced with the model's response. They can be post-processed with [filters](variables-filters.md#filters), e.g. `{{"a summary"|blockquote}}`.
 
-Prompt variables are flexible but slower than preset or selector variables, and may have cost and privacy implications depending on the provider. Prefer preset/selector variables when the data is in a consistent format; use prompts when the format varies across sites.
+Prompt variables are flexible but slower than ordinary [variables](variables-filters.md), and may have cost and privacy implications depending on the provider. Prefer ordinary variables when the data is in a consistent format; use prompts when the format varies across sites.
 
 ## Providers and models
 

@@ -7,7 +7,6 @@ import { extractContentBySelector as extractContentBySelectorShared } from './ut
 import Defuddle from 'defuddle';
 import { createMarkdownContent } from 'defuddle/full';
 import { flattenShadowDom } from './utils/flatten-shadow-dom';
-import { serializeChildren } from './utils/dom-utils';
 import { saveFile } from './utils/file-utils';
 import { debugLog } from './utils/debug';
 import { updateSidebarWidth, addResizeHandle, cleanupResizeHandlers } from './utils/iframe-resize';
@@ -200,16 +199,8 @@ declare global {
 			// Flatten shadow DOM before extraction (async, needs main world)
 			const flattenTimeout = new Promise<void>(resolve => setTimeout(resolve, 3000));
 			Promise.race([flattenShadowDom(document), flattenTimeout]).then(async () => {
-				let selectedHtml = '';
-				const selection = window.getSelection();
-
-				if (selection && selection.rangeCount > 0) {
-					const range = selection.getRangeAt(0);
-					const clonedSelection = range.cloneContents();
-					const div = document.createElement('div');
-					div.appendChild(clonedSelection);
-					selectedHtml = serializeChildren(div);
-				}
+				// Always clip the whole page — selection-based clipping is intentionally disabled.
+				const selectedHtml = '';
 
 				// Use parseAsync to ensure async variables like {{transcript}} are available.
 				// If it hangs (e.g. another extension has corrupted fetch), fall back to sync parse.

@@ -8,11 +8,10 @@ Open Web Creeper on any page in one of these ways:
 
 ## The popup
 
-When you open the extension it extracts the main content of the current page, following the active [template](templates.md). From top to bottom the popup has:
+When you open the extension it captures the whole page. From top to bottom the popup has:
 
 - **Card title** — the title of the card, pre-filled from the page. Edit it freely.
 - **Properties** — optional metadata fields defined by the template.
-- **Note** — an optional free-text note added to the card.
 - **Whiteboards** — a multi-select. Click to open a searchable list and pick one or more whiteboards. Selected whiteboards appear as chips; click the × to remove one.
 - **Tags** — a multi-select. Pick existing tags, or type a new name and choose **Create tag** to make one on save.
 - **Plain text output** — a toggle. When on, images become `[alt](url)` links so the saved content is pure text.
@@ -34,10 +33,7 @@ The default action comes from **Settings → General → Behavior**, or from the
 
 ## What gets captured
 
-By default Web Creeper extracts only the main article content, skipping navigation, sidebars, and other clutter. Two overrides:
-
-- If a **selection** is present on the page, the selection is clipped instead. Use `Ctrl/Cmd+A` to select everything.
-- If a **template** matches the page, its content rules are used.
+A clip is always the whole page — Web Creeper extracts the page's main content (automatically skipping navigation, sidebars, and other clutter). There's nothing to select; one clip captures the full page.
 
 Math formulas are converted to LaTeX and become native Heptabase math blocks. Tables — including ones with merged cells — are converted to markdown tables.
 
@@ -53,4 +49,4 @@ Images are not downloaded; they link to their original web URL. This keeps cards
 | Quick clip | `Opt+Shift+O` | `Alt+Shift+O` |
 | Toggle reader | `Opt+Shift+R` | `Alt+Shift+R` |
 
-To change the mappings go to **Settings → General → Hotkeys** and follow the instructions for your browser (Safari does not support editing hotkeys).
+To change the mappings, go to `chrome://extensions/shortcuts`. If another extension that uses the same default keys is installed (e.g. Obsidian Web Clipper), Chrome won't let both share the same keys — just assign them manually on that page.

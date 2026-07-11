@@ -6,7 +6,7 @@ Web Creeper 透過 Heptabase 桌面版的本機 API 溝通。請確認:
 
 1. Heptabase 桌面版**有開著**。
 2. Heptabase 設定中**啟用了** CLI / 本機 API 存取。
-3. 已安裝 native messaging host——執行 `./native-host/install-chrome-host.sh`(見 [README](../../README.zh-TW.md#安裝方式開發版))。
+3. 已安裝 native messaging host——完整安裝步驟見[介紹頁的「安裝步驟」](introduction.md#安裝步驟)。
 4. 安裝 host 後有重新啟動 Chrome。
 
 擴充功能會自動更新本機伺服器的 token,所以出現 token 錯誤通常只代表 Heptabase 沒開,或 host 沒安裝。
@@ -15,14 +15,11 @@ Web Creeper 透過 Heptabase 桌面版的本機 API 溝通。請確認:
 
 確認 Heptabase 桌面版正在執行,再試一次。如果一直失敗,打開擴充功能的 service worker 主控台(`chrome://extensions` → Web Creeper → **service worker**)查看錯誤。
 
-## 頁面擷取成一堆原始 HTML 或看起來壞掉
+## 某頁擷取起來怪怪的、缺內容或格式跑掉
 
-Web Creeper 會擷取主要文章內容。如果某頁結構特殊:
+Web Creeper 會自動抓取頁面的主要內容。有合併儲存格的表格和維基百科式的數學式都會自動處理,大多數頁面沒問題。
 
-- 選取你要的部分,擷取選取範圍(`Ctrl/Cmd+A` 可全選)。
-- 為該網站建立一個用選擇器變數的[範本](templates.md)。
-
-有合併儲存格的表格和維基百科式的數學式會自動處理;如果你發現還是會壞的頁面,值得回報。
+如果某個頁面結構特殊、擷取結果不理想,通常是內容抽取的問題——歡迎[回報](https://github.com/CloudcatSu/heptabase-web-creeper/issues)並附上該頁網址,我再看怎麼處理。
 
 ## 數學式變成純文字或圖片
 

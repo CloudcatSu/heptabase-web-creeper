@@ -40,7 +40,8 @@
 				<i data-lucide="chevron-down"></i>
 			</div>
 			<div class="metadata-properties"></div>
-			<div id="note-content-container">
+			<!-- Content is always the full page; the field is kept hidden so the save/copy logic still reads the compiled content, but users can't edit or deselect it. -->
+			<div id="note-content-container" style="display: none;">
 				<textarea id="note-content-field" rows="4" data-i18n="notesAboutPage"></textarea>
 			</div>
 			<div class="clipper-footer">

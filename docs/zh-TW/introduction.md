@@ -4,13 +4,32 @@ Heptabase Web Creeper 是一個瀏覽器擴充功能,可以完整擷取網頁內
 
 它 fork 自 [Obsidian Web Clipper](https://github.com/obsidianmd/obsidian-clipper)(MIT),把存檔對象從 Obsidian 改成 Heptabase 桌面版。上游的螢光筆功能被刻意移除,讓工具保持單純:按下去就是爬整頁。
 
+這是一個設計師與 Claude Code 協作 Vibe-Coding 出來的工具,肯定還有許多不足,如有發現任何問題或者有任何建議,都還請不吝賜教。
+
+Safari 版本開發進度等待中。
+
 ## 使用需求
 
-Web Creeper 透過 **Heptabase 桌面版的本機 API** 溝通。要能運作:
+Web Creeper 透過 **Heptabase 桌面版的本機 API** 溝通,所以需要 Heptabase 桌面版開著並啟用 CLI。目前是開發版,需自行從原始碼安裝。
 
-1. Heptabase 桌面版必須開著。
-2. 在 Heptabase 設定中啟用 CLI / 本機 API 存取。
-3. 安裝 native messaging host(見 [README](../../README.zh-TW.md#安裝方式開發版))。它會自動讀取本機伺服器的連接埠和通行證,所以你永遠不用手動輸入 token,Heptabase 重開後也會自動重新連上。
+### 安裝步驟
+
+以下以 macOS + Chrome 為例:
+
+1. **啟用 Heptabase 的本機 API**:打開 Heptabase 桌面版,在設定裡啟用 CLI / 本機 API 存取,並保持 App 開著。
+2. **建置擴充功能**(需要 [Node.js](https://nodejs.org)):在專案資料夾執行
+   ```
+   npm install
+   npm run build:chrome
+   ```
+   會產生一個 `dist/` 資料夾。
+3. **安裝 native messaging host**(讓擴充功能自動連上 Heptabase):
+   ```
+   ./native-host/install-chrome-host.sh
+   ```
+   它會自動讀取本機伺服器的連接埠和通行證,所以你永遠不用手動輸入 token,Heptabase 重開後也會自動重新連上。
+4. **把擴充功能載入 Chrome**:開 `chrome://extensions` → 打開右上角「開發人員模式」→ 點「載入未封裝項目」→ 選 `dist` 資料夾。
+5. **完全關閉 Chrome 再重開**,讓它讀到剛註冊的 native messaging host。
 
 如果 Heptabase 沒開,擴充功能仍會開啟,但會顯示提示,不會顯示白板和標籤選單。
 
