@@ -126,9 +126,43 @@ export async function listWhiteboards(): Promise<Whiteboard[]> {
 	return whiteboards;
 }
 
+// One `tag "name" [id] N cards` line per tag. Tags inside a tag group are
+// indented under a `--- Group "name" [id] ---` header, which is skipped.
+const TAG_LINE = /^\s*tag ("(?:[^"\\]|\\.)*") \[([0-9a-f-]{36})\]/;
+
+export function parseTagList(content: string): Tag[] {
+	const tags: Tag[] = [];
+	for (const line of content.split('\n')) {
+		const match = line.match(TAG_LINE);
+		if (!match) continue;
+		let name: string;
+		try {
+			name = JSON.parse(match[1]);
+		} catch {
+			name = match[1].slice(1, -1);
+		}
+		tags.push({ id: match[2], name });
+	}
+	return tags;
+}
+
+// Heptabase used to return { tags: [...] }. Newer versions return the same
+// text the `heptabase tag list` CLI prints, paged over top-level tags
+// (max 50 per page), so read every page and parse the lines.
 export async function listTags(): Promise<Tag[]> {
-	const result = await request<{ tags: Tag[] }>('GET', '/tags');
-	return result.tags;
+	const pageSize = 50;
+	const tags: Tag[] = [];
+	for (let offset = 0; offset < 10000; offset += pageSize) {
+		const page = await request<{ tags?: Tag[]; content?: string }>(
+			'GET', '/tags', undefined,
+			{ offset: String(offset), limit: String(pageSize) }
+		);
+		if (Array.isArray(page.tags)) return page.tags;
+		const pageTags = parseTagList(page.content ?? '');
+		tags.push(...pageTags);
+		if (pageTags.length === 0 || !page.content?.includes('More top-level tags')) break;
+	}
+	return tags;
 }
 
 export async function createNote(content: string): Promise<{ id: string; title: string }> {
@@ -139,19 +173,10 @@ export async function addCardToWhiteboard(whiteboardId: string, cardId: string):
 	await request('POST', `/whiteboards/${encodeURIComponent(whiteboardId)}/cards`, { cardId });
 }
 
+// Creates the tag first if it doesn't exist yet. (POST /tags now creates
+// a tag database instead, so it is not used here.)
 export async function addTagToCard(cardId: string, tagName: string): Promise<void> {
 	await request('POST', `/cards/${encodeURIComponent(cardId)}/tags`, { tagName });
-}
-
-// Creating a tag that already exists fails with 409 — that's fine, we just
-// need it to exist before attaching it to the card.
-export async function ensureTagExists(tagName: string): Promise<void> {
-	try {
-		await request('POST', '/tags', { name: tagName });
-	} catch (error) {
-		if (error instanceof HeptabaseConnectionError && error.reason === 'request_failed') return;
-		throw error;
-	}
 }
 
 export interface SaveOptions {
@@ -178,7 +203,6 @@ export async function saveToHeptabase(options: SaveOptions): Promise<{ id: strin
 		await addCardToWhiteboard(whiteboardId, note.id);
 	}
 	for (const tagName of options.tagNames || []) {
-		await ensureTagExists(tagName);
 		await addTagToCard(note.id, tagName);
 	}
 	return note;
