@@ -376,6 +376,14 @@
 	"highlights": {
 		"message": "Highlights"
 	},
+	"highlightsImportSuccess": {
+		"message": "Imported $1 highlights.",
+		"placeholders": {
+			"1": {
+				"content": "$1"
+			}
+		}
+	},
 	"highlightsNotFound": {
 		"message": "Highlights not found in article"
 	},
@@ -396,6 +404,12 @@
 	},
 	"importFailed": {
 		"message": "Import failed. Please check the console for more details."
+	},
+	"importHighlights": {
+		"message": "Import highlights"
+	},
+	"importHighlightsDescription": {
+		"message": "Import highlights from a file. Existing highlights are kept."
 	},
 	"importModalTitle": {
 		"message": "Import"
@@ -583,6 +597,12 @@
 	"pageVariables": {
 		"message": "Page variables"
 	},
+	"pagesRead": {
+		"message": "page read"
+	},
+	"pagesReadPlural": {
+		"message": "pages read"
+	},
 	"pagesSaved": {
 		"message": "page saved"
 	},
@@ -690,6 +710,9 @@
 	},
 	"rateExtensionDescription": {
 		"message": "Are you enjoying Heptabase Web Creeper? Help us by giving it a rating."
+	},
+	"read": {
+		"message": "Read"
 	},
 	"reader": {
 		"message": "Reader"
@@ -891,6 +914,9 @@
 	},
 	"saveBehaviorLabel": {
 		"message": "Save behavior"
+	},
+	"saved": {
+		"message": "Saved"
 	},
 	"saveFile": {
 		"message": "Save file..."

@@ -3,7 +3,7 @@
 	"default_locale": "en",
 	"name": "Heptabase Web Creeper",
 	"homepage_url": "https://github.com/CloudcatSu/heptabase-web-creeper",
-	"version": "1.1.1",
+	"version": "1.2.0",
 	"description": "Save web pages into Heptabase — pick a whiteboard, add a tag, keep math as LaTeX. A fork of Obsidian Web Clipper.",
 	"key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA1Ku9ZpX2GGtOeXzZyXckAH6hMqBIxn+RTou30Y5E6o+iRsLPvKvrgUjVHkilCQ/esqbGCcv6rVAi2ibA9vFqlxa0KZ98CnKh0598qEuvFCge0+w2dtt6QjQdrDB4/m+IeJXhsLU//PTrFQcF9FECtXoLy5LXNijJ2jqwy1+3hS1EJrOC/tkPmONV3N7KDMihtWkTFkxS4Wd3MBSJoFdpLPjfsSAdGXcr4FltyWGDxg4FCYxQfcxRXDNAHrlFUO+FskF5iOSmXfjBrhnhv147ekrUziFP5nsj8k6WkDY37N21bmLuH8zRpFGOwTeu3/FVRH9mpILY4e2FUZn0cBAS2QIDAQAB",
 	"permissions": [
@@ -42,14 +42,8 @@
 	},
 	"content_scripts": [
 		{
-			"matches": [
-				"http://*/*",
-				"https://*/*"
-			],
-			"js": [
-				"browser-polyfill.min.js",
-				"content.js"
-			]
+			"matches": ["http://*/*", "https://*/*"],
+			"js": ["content-loader.js"]
 		}
 	],
 	"web_accessible_resources": [

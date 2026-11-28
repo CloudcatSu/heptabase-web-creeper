@@ -376,6 +376,14 @@
 	"highlights": {
 		"message": "螢光標記"
 	},
+	"highlightsImportSuccess": {
+		"message": "已匯入 $1 則螢光標記。",
+		"placeholders": {
+			"1": {
+				"content": "$1"
+			}
+		}
+	},
 	"highlightsNotFound": {
 		"message": "文章中找不到螢光標記"
 	},
@@ -396,6 +404,12 @@
 	},
 	"importFailed": {
 		"message": "匯入失敗。請檢查控制台以獲得更多詳細資訊。"
+	},
+	"importHighlights": {
+		"message": "匯入螢光標記"
+	},
+	"importHighlightsDescription": {
+		"message": "從檔案匯入螢光標記。現有的螢光標記會保留。"
 	},
 	"importModalTitle": {
 		"message": "匯入"
@@ -583,11 +597,17 @@
 	"pageVariables": {
 		"message": "頁面變數"
 	},
+	"pagesRead": {
+		"message": "已閱讀頁面"
+	},
+	"pagesReadPlural": {
+		"message": "已閱讀的頁面"
+	},
 	"pagesSaved": {
-		"message": "已保存頁面"
+		"message": "已儲存頁面"
 	},
 	"pagesSavedPlural": {
-		"message": "已保存的頁面"
+		"message": "已儲存的頁面"
 	},
 	"pasteJsonHere": {
 		"message": "在此貼上 JSON"
@@ -690,6 +710,9 @@
 	},
 	"rateExtensionDescription": {
 		"message": "喜歡 Heptabase Web Creeper 嗎？給我們一個評分吧。"
+	},
+	"read": {
+		"message": "已閱讀"
 	},
 	"reader": {
 		"message": "閱讀器"
@@ -891,6 +914,9 @@
 	},
 	"saveBehaviorLabel": {
 		"message": "儲存行為"
+	},
+	"saved": {
+		"message": "已儲存"
 	},
 	"saveFile": {
 		"message": "儲存檔案..."
