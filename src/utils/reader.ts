@@ -245,11 +245,14 @@ export class Reader {
 		const addToObsidianBtn = doc.createElement('button');
 		addToObsidianBtn.className = 'nav-btn';
 		addToObsidianBtn.setAttribute('aria-label', getMessage('addToObsidian'));
-		// Same pen-line icon the popup uses for this action (no Obsidian logo)
-		addToObsidianBtn.appendChild(this.createSVG({
-			width: '18', height: '18', viewBox: '0 0 24 24', strokeWidth: '1.75',
-			paths: ['M12 20h9', 'M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z'],
-		}));
+		// Heptabase Web Creeper glyph (from 1_icon/HeptabaseWebCreeper.ai)
+		const creeperIcon = doc.createElementNS('http://www.w3.org/2000/svg', 'svg');
+		creeperIcon.setAttribute('width', '18');
+		creeperIcon.setAttribute('height', '18');
+		creeperIcon.setAttribute('viewBox', '0 0 28 28');
+		creeperIcon.setAttribute('fill', 'currentColor');
+		setSVGChildren(creeperIcon, '<path d="M2.91 9.67C1.3 9.67 0 8.37 0 6.76L0 2.97C0 1.36 1.3 0.05 2.91 0.05C4.52 0.05 5.83 1.36 5.83 2.97L5.83 6.76C5.83 8.37 4.52 9.67 2.91 9.67"/><path d="M15.73 14C14.12 14 12.81 12.7 12.81 11.09L12.81 7.3C12.81 5.69 14.12 4.38 15.73 4.38C17.34 4.38 18.64 5.69 18.64 7.3L18.64 11.09C18.64 12.7 17.34 14 15.73 14"/><path d="M27.09 24.46C27.09 25.91 25.91 27.09 24.46 27.09C23.02 27.09 21.84 25.91 21.84 24.46C21.84 23.02 23.02 21.84 24.46 21.84C25.91 21.84 27.09 23.02 27.09 24.46"/><path d="M24.46 18.18C24.46 21.5 21.84 21.57 21.84 24.46L27.09 24.46C27.09 21.57 24.46 21.5 24.46 18.18Z"/><path d="M16.14 15.34L13.53 15.06C13.06 15.01 12.71 14.62 12.71 14.16L12.71 13.67C12.71 12.96 12.18 12.38 11.48 12.3L7.45 11.86C6.64 11.78 5.93 12.41 5.93 13.23C5.93 13.77 5.46 14.2 4.92 14.14L3.72 14.01C1.73 13.8 0 15.35 0 17.35L0 20.54C0 22.11 1.18 23.53 2.76 23.61C4.44 23.7 5.83 22.36 5.83 20.7L5.83 19.34C5.83 17.41 7.39 15.85 9.32 15.85C11.25 15.85 12.81 17.41 12.81 19.34L12.81 24.86C12.81 26.44 14 27.86 15.57 27.94C17.25 28.03 18.64 26.69 18.64 25.03L18.64 18.12C18.64 16.69 17.56 15.49 16.14 15.34"/>');
+		addToObsidianBtn.appendChild(creeperIcon);
 		addToObsidianBtn.addEventListener('click', () => {
 			if (Reader.isReaderPage) {
 				Reader.toggleReaderPageIframe(doc);
