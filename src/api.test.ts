@@ -24,7 +24,7 @@ const template: Template = {
 describe('clip', () => {
 	test('extracts content from a linkedom Document', async () => {
 		const paragraph =
-			'Regression marker content for the Obsidian Web Clipper API. '.repeat(80);
+			'Regression marker content for the Heptabase Web Creeper API. '.repeat(80);
 
 		const html = `
 			<!doctype html>

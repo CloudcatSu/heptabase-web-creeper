@@ -95,17 +95,6 @@
 	"clipBehavior": {
 		"message": "Clip behavior"
 	},
-	"clipBehaviorDescription": {
-		"message": "Choose how highlighted content is saved to Obsidian. Defines the $strong_start${{content}}$strong_end$ variable.",
-		"placeholders": {
-			"strong_end": {
-				"content": "</strong>"
-			},
-			"strong_start": {
-				"content": "<strong>"
-			}
-		}
-	},
 	"clipboardError": {
 		"message": "Could not access your clipboard. See the troubleshooting docs on GitHub."
 	},
@@ -190,17 +179,6 @@
 	"duplicate": {
 		"message": "Duplicate"
 	},
-	"earlyAccessDescription": {
-		"message": "Use features that require the latest $link_start$early access version$link_end$ of Obsidian. Currently requires Obsidian 1.7.2 or later.",
-		"placeholders": {
-			"link_end": {
-				"content": "</a>"
-			},
-			"link_start": {
-				"content": "<a href=\"https://help.obsidian.md/Obsidian/Early+access+versions\" target=\"_blank\">"
-			}
-		}
-	},
 	"earlyAccessFeatures": {
 		"message": "Early access features"
 	},
@@ -219,9 +197,6 @@
 	"embedded": {
 		"message": "Embedded"
 	},
-	"enableHighlighterDescription": {
-		"message": "Highlight content on web pages that you can save to Obsidian."
-	},
 	"enableInterpreter": {
 		"message": "Enable interpreter"
 	},
@@ -232,7 +207,7 @@
 				"content": "</a>"
 			},
 			"link_start": {
-				"content": "<a href=\"https://help.obsidian.md/web-clipper/interpreter\" target=\"_blank\">"
+				"content": "<a href=\"https://github.com/CloudcatSu/heptabase-web-creeper/blob/heptabase-creeper/docs/en/interpreter.md\" target=\"_blank\">"
 			},
 			"strong_end": {
 				"content": "</strong>"
@@ -276,9 +251,6 @@
 				"content": "<strong>"
 			}
 		}
-	},
-	"extensionDescription": {
-		"message": "Save full web pages into Heptabase — pick whiteboards, add tags, keep math as real math blocks. A fork of Obsidian Web Clipper."
 	},
 	"extensionName": {
 		"message": "Heptabase Web Creeper"
@@ -475,9 +447,6 @@
 	"legacyMode": {
 		"message": "Legacy mode"
 	},
-	"legacyModeDescription": {
-		"message": "Uses the URI clipping method compatible with Obsidian 1.6.7 or earlier. Note that the length of the content you can clip is limited by your browser and OS. Some pages may fail without any errors."
-	},
 	"loadArticle": {
 		"message": "Read article"
 	},
@@ -543,17 +512,6 @@
 	},
 	"noteNameFormat": {
 		"message": "Note name"
-	},
-	"noteNameFormatDescription": {
-		"message": "Format for the file name of the note. You can use variables like {{title}}, {{date}}, and {{published}} to pre-populate data from the page. $link_start$Learn more$link_end$.",
-		"placeholders": {
-			"link_end": {
-				"content": "</a>"
-			},
-			"link_start": {
-				"content": "<a href=\"https://help.obsidian.md/web-clipper/variables\" target=\"_blank\">"
-			}
-		}
 	},
 	"notesAboutPage": {
 		"message": "Notes about this page..."
@@ -981,9 +939,6 @@
 	"silentOpen": {
 		"message": "Save clipped note without opening it"
 	},
-	"silentOpenDescription": {
-		"message": "Clipped notes will be saved but will not open as a new tab. Obsidian will still be brought to the foreground."
-	},
 	"sort": {
 		"message": "Sort"
 	},
@@ -1075,17 +1030,6 @@
 	},
 	"vaults": {
 		"message": "Vaults"
-	},
-	"vaultsDescription": {
-		"message": "By default, clipped notes are saved to the currently open vault. You can add vaults here if you want the option to save to different vaults. Vault names must exactly match the name of the Obsidian vault. Press $strong_start$enter$strong_end$ to add a vault.",
-		"placeholders": {
-			"strong_end": {
-				"content": "</strong>"
-			},
-			"strong_start": {
-				"content": "<strong>"
-			}
-		}
 	},
 	"version": {
 		"message": "Version"

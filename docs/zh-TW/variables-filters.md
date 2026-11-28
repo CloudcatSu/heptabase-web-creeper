@@ -40,6 +40,6 @@
 - `{{title|upper}}`——標題全部轉大寫。
 - `{{author|capitalize}}`——作者首字母大寫。
 
-過濾器可以一個接一個串起來(`{{變數|過濾器1|過濾器2}}`)。這套系統原封沿用自 Obsidian Web Clipper,完整的過濾器清單可參考[上游文件](https://github.com/obsidianmd/obsidian-clipper/tree/main/docs),名稱與用法都相同。
+過濾器可以一個接一個串起來(`{{變數|過濾器1|過濾器2}}`)。這套系統原封沿用自 Obsidian Web Clipper,完整的過濾器清單可參考[上游文件](https://help.obsidian.md/web-clipper/filters),名稱與用法都相同。
 
 看不懂沒關係——用預設範本就能正常存卡,這頁純粹是給想深度客製的人用的。

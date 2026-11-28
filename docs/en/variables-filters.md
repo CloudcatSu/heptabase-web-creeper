@@ -40,6 +40,6 @@ A few useful examples:
 - `{{title|upper}}` — uppercase the title.
 - `{{author|capitalize}}` — capitalize the author.
 
-Filters can be chained (`{{variable|filter1|filter2}}`). This system is inherited unchanged from Obsidian Web Clipper; the full filter list is in the [upstream docs](https://github.com/obsidianmd/obsidian-clipper/tree/main/docs), with identical names and behavior.
+Filters can be chained (`{{variable|filter1|filter2}}`). This system is inherited unchanged from Obsidian Web Clipper; the full filter list is in the [upstream docs](https://help.obsidian.md/web-clipper/filters), with identical names and behavior.
 
 If this doesn't click, that's fine — the default template saves cards just fine. This page is purely for people who want to customize deeply.

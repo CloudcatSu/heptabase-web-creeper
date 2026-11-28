@@ -521,7 +521,7 @@ function setupEventListeners(tabId: number) {
 						
 						const shareData = {
 							files: [file],
-							text: 'Shared from Obsidian Web Clipper'
+							text: 'Shared from Heptabase Web Creeper'
 						};
 
 						if (navigator.canShare(shareData)) {

@@ -1,10 +1,10 @@
 {
 	"manifest_version": 3,
 	"default_locale": "en",
-	"name": "Obsidian Web Clipper",
-	"homepage_url": "https://obsidian.md/",
-	"version": "1.8.5",
-	"description": "Save and highlight web pages in a private and durable format that you can access offline. The official extension for Obsidian.",
+	"name": "Heptabase Web Creeper",
+	"homepage_url": "https://github.com/CloudcatSu/heptabase-web-creeper",
+	"version": "1.2.0",
+	"description": "Save web pages into Heptabase — pick a whiteboard, add a tag, keep math as LaTeX. A fork of Obsidian Web Clipper.",
 	"permissions": [
 		"activeTab",
 		"clipboardWrite",
@@ -83,7 +83,7 @@
 	},
 	"browser_specific_settings": {
 		"gecko": {
-			"id": "clipper@obsidian.md",
+			"id": "heptabase-web-creeper@cloudcatsu.github.io",
 			"strict_min_version": "113.0",
 			"data_collection_permissions": {
 				"required": ["none"]

@@ -25,7 +25,7 @@ interface ProviderPresets {
 	[key: string]: PresetProvider | string;
 }
 
-const PROVIDERS_URL = 'https://raw.githubusercontent.com/obsidianmd/obsidian-clipper/refs/heads/main/providers.json';
+const PROVIDERS_URL = 'https://raw.githubusercontent.com/CloudcatSu/heptabase-web-creeper/refs/heads/heptabase-creeper/providers.json';
 const PRESET_CACHE_DURATION = 5 * 60 * 1000; // 5 minutes
 const PRESET_RETRY_DELAY = 60 * 1000; // 1 minute
 const PRESET_FETCH_TIMEOUT = 5000;

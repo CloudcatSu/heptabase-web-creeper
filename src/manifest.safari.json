@@ -1,9 +1,9 @@
 {
 	"manifest_version": 3,
-	"name": "Obsidian Web Clipper",
-	"homepage_url": "https://obsidian.md/",
-	"version": "1.8.5",
-	"description": "Save content from the web to Obsidian, in a private and durable format you can always access offline.",
+	"name": "Heptabase Web Creeper",
+	"homepage_url": "https://github.com/CloudcatSu/heptabase-web-creeper",
+	"version": "1.2.0",
+	"description": "Save web pages into Heptabase — pick a whiteboard, add a tag, keep math as LaTeX. A fork of Obsidian Web Clipper.",
 	"permissions": [
 		"activeTab",
 		"clipboardWrite",
@@ -58,7 +58,7 @@
 				"default": "Ctrl+Shift+O",
 				"mac": "Command+Shift+O"
 			},
-			"description": "Open Obsidian Clipper"
+			"description": "Open Heptabase Web Creeper"
 		},
 		"quick_clip": {
 			"suggested_key": {
