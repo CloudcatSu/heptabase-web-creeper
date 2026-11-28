@@ -4,6 +4,7 @@
 
 import DefuddleClass from 'defuddle';
 import { createMarkdownContent } from 'defuddle/full';
+import { expandComplexTables } from './utils/table-normalizer';
 import {
 	compileTemplate,
 	type AsyncResolver,
@@ -188,15 +189,19 @@ export async function clip(options: ClipOptions): Promise<ClipResult> {
 	const defuddle = new DefuddleClass(doc as unknown as Document, { url });
 	const defuddleResult = defuddle.parse();
 
+	// Flatten merged table cells so complex tables become Markdown tables
+	// instead of raw HTML, same as the extension does
+	const contentHtml = expandComplexTables(defuddleResult.content, documentParser);
+
 	// Convert to markdown
-	const markdownContent = createMarkdownContent(defuddleResult.content, url);
+	const markdownContent = createMarkdownContent(contentHtml, url);
 
 	// Build template variables
 	const variables = buildVariables({
 		title: defuddleResult.title,
 		author: defuddleResult.author,
 		content: markdownContent,
-		contentHtml: defuddleResult.content,
+		contentHtml,
 		url,
 		fullHtml: html,
 		description: defuddleResult.description,

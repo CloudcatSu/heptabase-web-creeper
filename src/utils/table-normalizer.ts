@@ -3,10 +3,16 @@
 // Expanding merged cells into plain grid cells beforehand keeps such tables
 // on the markdown-table path, where cell content (including math) converts
 // normally.
-export function expandComplexTables(html: string): string {
+interface HtmlParser {
+	parseFromString(html: string, type: string): Document;
+}
+
+// `parser` lets non-browser callers (the CLI uses linkedom) pass their own.
+export function expandComplexTables(html: string, parser: HtmlParser = new DOMParser()): string {
 	if (!/<table/i.test(html) || !/colspan|rowspan/i.test(html)) return html;
 
-	const doc = new DOMParser().parseFromString(html, 'text/html');
+	// Wrap so every parser gives us a <body> to read back from.
+	const doc = parser.parseFromString(`<!DOCTYPE html><html><body>${html}</body></html>`, 'text/html');
 	let changed = false;
 
 	doc.querySelectorAll('table').forEach(table => {
@@ -20,7 +26,9 @@ export function expandComplexTables(html: string): string {
 }
 
 function expandTable(table: HTMLTableElement): void {
-	const rows = Array.from(table.rows);
+	// querySelectorAll/children instead of table.rows/tr.cells, which linkedom
+	// lacks. Nested tables are skipped by the caller, so every <tr> is ours.
+	const rows = Array.from(table.querySelectorAll('tr'));
 	if (rows.length === 0) return;
 
 	// Place each cell into a grid, reserving the slots its colspan/rowspan
@@ -29,7 +37,8 @@ function expandTable(table: HTMLTableElement): void {
 	rows.forEach((tr, r) => {
 		grid[r] = grid[r] || [];
 		let c = 0;
-		for (const cell of Array.from(tr.cells)) {
+		const cells = Array.from(tr.children).filter(el => el.tagName === 'TD' || el.tagName === 'TH') as HTMLTableCellElement[];
+		for (const cell of cells) {
 			while (grid[r][c] !== undefined) c++;
 			const colspan = Math.max(1, parseInt(cell.getAttribute('colspan') || '1', 10) || 1);
 			const rowspan = Math.max(1, parseInt(cell.getAttribute('rowspan') || '1', 10) || 1);
