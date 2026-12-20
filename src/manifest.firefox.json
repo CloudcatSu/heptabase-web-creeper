@@ -3,7 +3,7 @@
 	"default_locale": "en",
 	"name": "Heptabase Web Creeper",
 	"homepage_url": "https://github.com/CloudcatSu/heptabase-web-creeper",
-	"version": "1.2.0",
+	"version": "1.2.1",
 	"description": "Save web pages into Heptabase — pick a whiteboard, add a tag, keep math as LaTeX. A fork of Obsidian Web Clipper.",
 	"permissions": [
 		"activeTab",
