@@ -173,10 +173,38 @@ export async function addCardToWhiteboard(whiteboardId: string, cardId: string):
 	await request('POST', `/whiteboards/${encodeURIComponent(whiteboardId)}/cards`, { cardId });
 }
 
-// Creates the tag first if it doesn't exist yet. (POST /tags now creates
-// a tag database instead, so it is not used here.)
-export async function addTagToCard(cardId: string, tagName: string): Promise<void> {
-	await request('POST', `/cards/${encodeURIComponent(cardId)}/tags`, { tagName });
+// POST /tags creates a tag (as a tag database) and fails with 409 if the
+// name is taken.
+async function createTag(name: string): Promise<string> {
+	const created = await request<{ tagId: string }>('POST', '/tags', { name });
+	return created.tagId;
+}
+
+// Maps tag names to IDs, creating the ones that don't exist yet.
+async function resolveTagIds(tagNames: string[]): Promise<string[]> {
+	const idByName = new Map((await listTags()).map(t => [t.name, t.id]));
+	const ids: string[] = [];
+	for (const name of tagNames) {
+		let id = idByName.get(name);
+		if (!id) {
+			try {
+				id = await createTag(name);
+			} catch (error) {
+				// Created elsewhere since we listed — look it up again.
+				id = (await listTags()).find(t => t.name === name)?.id;
+				if (!id) throw error;
+			}
+			idByName.set(name, id);
+		}
+		ids.push(id);
+	}
+	return ids;
+}
+
+// Heptabase removed POST /cards/:id/tags (it answers 410) in favour of the
+// addTagToObjects operation, which takes a tag ID instead of a name.
+export async function addTagToCard(cardId: string, tagId: string): Promise<void> {
+	await request('POST', '/operations/addTagToObjects', { tagId, objectIds: [cardId] });
 }
 
 export interface SaveOptions {
@@ -202,8 +230,10 @@ export async function saveToHeptabase(options: SaveOptions): Promise<{ id: strin
 	for (const whiteboardId of options.whiteboardIds || []) {
 		await addCardToWhiteboard(whiteboardId, note.id);
 	}
-	for (const tagName of options.tagNames || []) {
-		await addTagToCard(note.id, tagName);
+	if (options.tagNames?.length) {
+		for (const tagId of await resolveTagIds(options.tagNames)) {
+			await addTagToCard(note.id, tagId);
+		}
 	}
 	return note;
 }
