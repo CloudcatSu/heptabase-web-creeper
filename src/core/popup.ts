@@ -23,7 +23,7 @@ import { sanitizeFileName } from '../utils/string-utils';
 import { saveFile } from '../utils/file-utils';
 import { translatePage, getMessage, setupLanguageAndDirection } from '../utils/i18n';
 import { formatPropertyValue } from '../utils/shared';
-import { saveToHeptabase, listWhiteboards, listTags, checkConnection } from '../heptabase/api';
+import { saveToHeptabase, listWhiteboards, listTags, checkConnection, HeptabaseConnectionError, HeptabasePartialSaveError } from '../heptabase/api';
 import { MultiSelect } from '../heptabase/multi-select';
 
 interface ReaderModeResponse {
@@ -1334,6 +1334,7 @@ function determineMainAction() {
 
 let selectedWhiteboardIds: string[] = [];
 let selectedTagNames: string[] = [];
+let whiteboardNameById = new Map<string, string>();
 
 let plainTextOutput = false;
 
@@ -1409,6 +1410,7 @@ async function initializeHeptabasePickers(): Promise<void> {
 		: (Array.isArray(lastTags) ? lastTags : []);
 
 	const whiteboardIds = new Set(whiteboards.map(w => w.id));
+	whiteboardNameById = new Map(whiteboards.map(w => [w.id, w.name]));
 	selectedWhiteboardIds = seedWhiteboards.filter((id: string) => whiteboardIds.has(id));
 	selectedTagNames = seedTags;
 
@@ -1437,6 +1439,26 @@ async function initializeHeptabasePickers(): Promise<void> {
 			void setLocalStorage('lastSelectedTags', names);
 		}
 	});
+}
+
+// Say which step failed: a card that was created but not placed or tagged
+// shouldn't read as "is the app running?".
+function heptabaseSaveErrorMessage(error: unknown): string {
+	if (error instanceof HeptabasePartialSaveError) {
+		const parts: string[] = [];
+		if (error.failedWhiteboardIds.length) {
+			const names = error.failedWhiteboardIds.map(id => whiteboardNameById.get(id) || id);
+			parts.push(getMessage('heptabasePartialWhiteboards', names.join(', ')));
+		}
+		if (error.failedTagNames.length) {
+			parts.push(getMessage('heptabasePartialTags', error.failedTagNames.join(', ')));
+		}
+		return `${getMessage('heptabasePartialSaved')}\n${parts.join('\n')}`;
+	}
+	if (error instanceof HeptabaseConnectionError && error.reason !== 'request_failed') {
+		return getMessage('heptabaseSaveFailed');
+	}
+	return getMessage('heptabaseCreateFailed');
 }
 
 function showSaveSuccess(message: string): void {
@@ -1488,6 +1510,7 @@ async function handleClipObsidian(): Promise<void> {
 		await saveToHeptabase({
 			title: noteName,
 			markdown: applyOutputMode(noteContentField.value),
+			frontmatter: await generateFrontmatter(getPropertiesFromDOM()),
 			whiteboardIds: selectedWhiteboardIds,
 			tagNames: selectedTagNames
 		});
@@ -1501,7 +1524,7 @@ async function handleClipObsidian(): Promise<void> {
 		}
 	} catch (error) {
 		console.error('Error in handleClipObsidian:', error);
-		showError(getMessage('heptabaseSaveFailed'));
+		showError(heptabaseSaveErrorMessage(error));
 		throw error;
 	}
 }

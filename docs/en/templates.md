@@ -22,7 +22,7 @@ Whiteboards and tags require the Heptabase desktop app to be running; if it isn'
 
 ### Content
 
-- **Properties** — metadata fields added to the top of the card. Each property has a name, a value (which can use variables), and a type. Properties are optional.
+- **Properties** — metadata fields added to the top of the card. Each property has a name, a value (which can use variables), and a type. Properties are optional. On the card they appear right below the title as a YAML code block, `---` lines included.
 
 Web Creeper always captures the **full page content** — there is no per-template content field to configure. This keeps clipping predictable: a clip is the whole page.
 

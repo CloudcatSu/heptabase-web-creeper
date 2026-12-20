@@ -1049,6 +1049,18 @@
 	"heptabaseNotRunning": {
 		"message": "Heptabase is not running. Open the Heptabase desktop app and enable CLI access in settings."
 	},
+	"heptabaseCreateFailed": {
+		"message": "Heptabase refused to create the card. The app may have changed its local API after an update."
+	},
+	"heptabasePartialSaved": {
+		"message": "The card was saved to Heptabase, but some steps failed:"
+	},
+	"heptabasePartialWhiteboards": {
+		"message": "Not added to whiteboard: $1"
+	},
+	"heptabasePartialTags": {
+		"message": "Tags not added: $1"
+	},
 	"heptabaseSaveFailed": {
 		"message": "Failed to save to Heptabase. Make sure the desktop app is running."
 	},

@@ -1049,6 +1049,18 @@
 	"heptabaseNotRunning": {
 		"message": "Heptabase 尚未開啟。請打開 Heptabase 桌面版並在設定啟用 CLI。"
 	},
+	"heptabaseCreateFailed": {
+		"message": "Heptabase 拒絕建立卡片，可能是 App 更新後改了本機介面。"
+	},
+	"heptabasePartialSaved": {
+		"message": "卡片已存進 Heptabase，但有些步驟失敗："
+	},
+	"heptabasePartialWhiteboards": {
+		"message": "沒放進白板：$1"
+	},
+	"heptabasePartialTags": {
+		"message": "沒加上標籤：$1"
+	},
 	"heptabaseSaveFailed": {
 		"message": "儲存到 Heptabase 失敗，請確認桌面版正在執行。"
 	},

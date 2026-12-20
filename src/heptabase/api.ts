@@ -210,8 +210,22 @@ export async function addTagToCard(cardId: string, tagId: string): Promise<void>
 export interface SaveOptions {
 	title: string;
 	markdown: string;
+	// YAML frontmatter including its --- lines, or '' for none.
+	frontmatter?: string;
 	whiteboardIds?: string[];
 	tagNames?: string[];
+}
+
+// The card was created, but placing it on a whiteboard or tagging it failed.
+export class HeptabasePartialSaveError extends Error {
+	constructor(
+		public card: { id: string; title: string },
+		public failedWhiteboardIds: string[],
+		public failedTagNames: string[]
+	) {
+		super(`Card ${card.id} saved, but failed whiteboards [${failedWhiteboardIds.join(', ')}] tags [${failedTagNames.join(', ')}]`);
+		this.name = 'HeptabasePartialSaveError';
+	}
 }
 
 // Heptabase's markdown parser has no footnote support, so [^1] refs and
@@ -223,17 +237,59 @@ function degradeFootnotes(markdown: string): string {
 		.replace(/\[\^([^\]]+)\]/g, '[$1]');
 }
 
-export async function saveToHeptabase(options: SaveOptions): Promise<{ id: string; title: string }> {
+// Bare --- lines would turn into horizontal rules (or make the line above a
+// heading), so show the frontmatter verbatim in a yaml code block. The fence
+// is longer than any backtick run inside it.
+export function frontmatterBlock(frontmatter: string): string {
+	const yaml = frontmatter.trim();
+	if (!yaml) return '';
+	const longestRun = Math.max(0, ...(yaml.match(/`+/g) || []).map(run => run.length));
+	const fence = '`'.repeat(Math.max(3, longestRun + 1));
+	return `${fence}yaml\n${yaml}\n${fence}\n\n`;
+}
+
+export function buildNoteContent(options: Pick<SaveOptions, 'title' | 'markdown' | 'frontmatter'>): string {
 	// The first "# heading" line becomes the card title.
-	const content = `# ${options.title}\n\n${degradeFootnotes(options.markdown)}`;
-	const note = await createNote(content);
+	return `# ${options.title}\n\n${frontmatterBlock(options.frontmatter || '')}${degradeFootnotes(options.markdown)}`;
+}
+
+export async function saveToHeptabase(options: SaveOptions): Promise<{ id: string; title: string }> {
+	const note = await createNote(buildNoteContent(options));
+
+	// The card exists from here on, so try every remaining step and report
+	// what failed instead of stopping at the first error.
+	const failedWhiteboardIds: string[] = [];
 	for (const whiteboardId of options.whiteboardIds || []) {
-		await addCardToWhiteboard(whiteboardId, note.id);
-	}
-	if (options.tagNames?.length) {
-		for (const tagId of await resolveTagIds(options.tagNames)) {
-			await addTagToCard(note.id, tagId);
+		try {
+			await addCardToWhiteboard(whiteboardId, note.id);
+		} catch (error) {
+			console.error('Failed to add card to whiteboard', whiteboardId, error);
+			failedWhiteboardIds.push(whiteboardId);
 		}
+	}
+
+	const failedTagNames: string[] = [];
+	const tagNames = options.tagNames || [];
+	if (tagNames.length) {
+		let tagIds: string[] | null = null;
+		try {
+			tagIds = await resolveTagIds(tagNames);
+		} catch (error) {
+			console.error('Failed to look up or create tags', error);
+			failedTagNames.push(...tagNames);
+		}
+		for (const [i, tagId] of (tagIds || []).entries()) {
+			try {
+				await addTagToCard(note.id, tagId);
+			} catch (error) {
+				console.error('Failed to tag card', tagNames[i], error);
+				failedTagNames.push(tagNames[i]);
+			}
+		}
+	}
+
+	if (failedWhiteboardIds.length || failedTagNames.length) {
+		throw new HeptabasePartialSaveError(note, failedWhiteboardIds, failedTagNames);
 	}
 	return note;
 }
